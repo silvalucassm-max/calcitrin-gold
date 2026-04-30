@@ -3,1207 +3,1258 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reumatólogo de Medellín revela por qué el ibuprofeno nunca cura el dolor de rodilla — BienestarHoy Colombia</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <title>Descubrimos por qué todo lo que probó para el dolor no funcionó — BienestarHoy Colombia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --red:        #cc0000;
-      --red-dark:   #a30000;
-      --red-light:  #fff0f0;
-      --navy:       #1F4E79;
-      --navy-light: #e8eef5;
-      --gray-100:   #f5f5f5;
-      --gray-200:   #e8e8e8;
-      --gray-400:   #999999;
-      --gray-600:   #555555;
-      --gray-800:   #222222;
-      --white:      #ffffff;
-      --black:      #111111;
-      --gold:       #C55A11;
-      --gold-light: #FFF3E8;
-      --green:      #1a7a4a;
-      --green-light:#eaf5ef;
-      --font-head:  'Merriweather', Georgia, serif;
-      --font-body:  'Source Sans 3', Arial, sans-serif;
-      --max-w:      780px;
-      --pad:        16px;
-    }
-
     html { scroll-behavior: smooth; }
     body {
-      background: var(--white);
-      color: var(--gray-800);
-      font-family: var(--font-body);
-      font-size: 18px;
-      line-height: 1.8;
+      background: #f0f0f0;
+      font-family: 'Source Sans 3', Arial, sans-serif;
+      font-size: 17px; line-height: 1.8; color: #222;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ── READING PROGRESS ── */
-    .reading-progress {
-      position: fixed; top: 0; left: 0;
-      height: 3px; background: var(--gold);
-      z-index: 300; width: 0%;
+    /* PROGRESS */
+    #progress {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: #C55A11; z-index: 400; width: 0%;
       transition: width 0.1s linear;
     }
 
-    /* ── STICKY BAR ── */
-    .sticky-bar {
+    /* STICKY */
+    #sticky {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: var(--navy);
-      padding: 10px 16px;
-      display: flex; align-items: center; gap: 12px;
-      z-index: 200;
-      transform: translateY(100%);
-      transition: transform 0.3s ease;
-      box-shadow: 0 -2px 12px rgba(0,0,0,0.25);
-    }
-    .sticky-bar.visible { transform: translateY(0); }
-    .sticky-bar-text { flex: 1; }
-    .sticky-bar-title { font-size: 12px; font-weight: 700; color: var(--white); line-height: 1.2; }
-    .sticky-bar-price { font-size: 11px; color: rgba(255,255,255,0.6); }
-    .sticky-bar-price strong { color: var(--gold); }
-    .sticky-bar-btn {
-      background: var(--gold); color: var(--white);
-      text-decoration: none; padding: 10px 16px; border-radius: 3px;
-      font-size: 12px; font-weight: 700; white-space: nowrap;
-    }
-
-    /* ── READER NOTIF ── */
-    .reader-notif {
-      position: fixed; bottom: 70px; left: 16px;
-      background: var(--white); border-left: 3px solid var(--gold);
-      border-radius: 0 4px 4px 0; padding: 8px 12px;
-      display: flex; align-items: center; gap: 7px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.12); z-index: 199;
-      font-size: 12px; color: var(--gray-600); max-width: 210px;
-      opacity: 0; transform: translateX(-8px);
-      transition: opacity 0.4s, transform 0.4s; pointer-events: none;
-    }
-    .reader-notif.show { opacity: 1; transform: translateX(0); }
-    .reader-notif-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: #27ae60; flex-shrink: 0; animation: blink 1.8s infinite;
-    }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
-    .reader-notif strong { color: var(--gray-800); font-weight: 700; }
-
-    /* ── TOP BAR ── */
-    .top-bar {
-      background: var(--red); padding: 6px var(--pad);
+      background: #1F4E79; padding: 9px 14px;
       display: flex; align-items: center; gap: 10px;
+      z-index: 300; transform: translateY(100%);
+      transition: transform 0.3s ease;
+      box-shadow: 0 -2px 14px rgba(0,0,0,0.25);
     }
-    .top-bar-label {
-      background: var(--white); color: var(--red);
-      font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
-      text-transform: uppercase; padding: 2px 8px; border-radius: 2px;
-      white-space: nowrap; flex-shrink: 0;
+    #sticky.on { transform: translateY(0); }
+    .sticky-txt { flex: 1; }
+    .sticky-name { font-size: 12px; font-weight: 700; color: white; line-height: 1.2; }
+    .sticky-price { font-size: 11px; color: rgba(255,255,255,0.6); }
+    .sticky-price strong { color: #ffc973; }
+    .sticky-btn {
+      background: #1a7a4a; color: white; text-decoration: none;
+      padding: 10px 14px; border-radius: 3px;
+      font-size: 12px; font-weight: 700; white-space: nowrap;
+      border: none; cursor: pointer;
     }
-    .top-bar-text {
-      font-size: 12px; font-weight: 600; color: var(--white);
+
+    /* READER NOTIF */
+    #rnotif {
+      position: fixed; bottom: 62px; left: 14px;
+      background: white; border-left: 3px solid #C55A11;
+      border-radius: 0 4px 4px 0; padding: 7px 11px;
+      display: flex; align-items: center; gap: 6px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+      font-size: 12px; color: #555; max-width: 200px;
+      opacity: 0; transform: translateX(-6px);
+      transition: opacity 0.4s, transform 0.4s;
+      pointer-events: none; z-index: 299;
+    }
+    #rnotif.on { opacity: 1; transform: translateX(0); }
+    .rnotif-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #27ae60; flex-shrink: 0;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    /* WRAP */
+    .wrap {
+      max-width: 680px; margin: 0 auto;
+      background: white;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      background: #cc0000; padding: 5px 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .top-bar-badge {
+      background: white; color: #cc0000;
+      font-size: 9px; font-weight: 800; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 2px 7px;
+      border-radius: 2px; flex-shrink: 0;
+    }
+    .top-bar-txt {
+      font-size: 11px; font-weight: 600; color: white;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    /* ── PORTAL HEADER ── */
-    .portal-header {
-      background: var(--white); border-bottom: 3px solid var(--navy);
-      padding: 12px var(--pad);
+    /* PORTAL HEADER */
+    .portal-head {
+      background: white; border-bottom: 3px solid #1F4E79;
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between;
     }
-    .portal-header-inner {
-      max-width: var(--max-w); margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    .logo-main {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 22px; font-weight: 900; color: #111; line-height: 1;
+      text-decoration: none;
     }
-    .portal-logo { text-decoration: none; }
-    .portal-logo-main {
-      font-family: var(--font-head); font-size: 20px; font-weight: 900;
-      color: var(--black); letter-spacing: -0.5px; line-height: 1;
+    .logo-main span { color: #1F4E79; }
+    .logo-sub {
+      font-size: 8px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: #aaa; display: block; margin-top: 2px;
     }
-    .portal-logo-main span { color: var(--navy); }
-    .portal-logo-sub {
-      font-size: 9px; font-weight: 600; letter-spacing: 2px;
-      text-transform: uppercase; color: var(--gray-400); display: block; margin-top: 2px;
+    .live-badge {
+      display: flex; align-items: center; gap: 5px;
+      background: #cc0000; padding: 4px 9px; border-radius: 2px;
     }
-    .portal-live {
-      display: flex; align-items: center; gap: 6px;
-      background: var(--red); color: var(--white);
-      font-size: 10px; font-weight: 700; letter-spacing: 1px;
-      text-transform: uppercase; padding: 5px 10px; border-radius: 2px;
+    .live-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: white; animation: pulse 1.5s infinite;
     }
-    .portal-live-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--white); animation: blink 1.5s infinite;
+    .live-badge span {
+      font-size: 9px; font-weight: 800; letter-spacing: 1px;
+      text-transform: uppercase; color: white;
     }
 
-    /* ── NAV ── */
-    .portal-nav { background: var(--navy); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* NAV */
+    .portal-nav {
+      background: #1F4E79; padding: 0 16px;
+      display: flex; overflow-x: auto;
+    }
     .portal-nav::-webkit-scrollbar { display: none; }
-    .portal-nav-inner {
-      max-width: var(--max-w); margin: 0 auto;
-      display: flex; gap: 0; padding: 0 var(--pad);
-    }
     .portal-nav a {
-      color: rgba(255,255,255,0.75); text-decoration: none;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
-      text-transform: uppercase; padding: 10px 14px;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.5px;
+      text-transform: uppercase; padding: 8px 12px;
+      color: rgba(255,255,255,0.55); text-decoration: none;
       white-space: nowrap; border-bottom: 2px solid transparent;
-      transition: color 0.2s, border-color 0.2s;
     }
-    .portal-nav a:hover, .portal-nav a.active {
-      color: var(--white); border-bottom-color: var(--gold);
+    .portal-nav a.active { color: white; border-bottom-color: #C55A11; }
+
+    /* ARTICLE */
+    .article { padding: 20px 18px 40px; }
+    .art-badge {
+      display: inline-block; background: #1F4E79; color: white;
+      font-size: 9px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 3px 9px;
+      border-radius: 2px; margin-bottom: 12px;
     }
 
-    /* ── MAIN LAYOUT ── */
-    main { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad) 40px; }
+    /* HEADLINE */
+    .headline {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: clamp(20px, 5vw, 28px);
+      font-weight: 900; line-height: 1.3; color: #111;
+      margin-bottom: 12px; letter-spacing: -0.3px;
+    }
+    .headline em { color: #cc0000; font-style: normal; }
 
-    /* ── ARTICLE HEADER ── */
-    .article-header { padding: 28px 0 0; }
-    .article-category {
-      display: inline-block; background: var(--navy); color: var(--white);
-      font-size: 10px; font-weight: 700; letter-spacing: 2px;
-      text-transform: uppercase; padding: 3px 10px; border-radius: 2px; margin-bottom: 14px;
-    }
-    .article-title {
-      font-family: var(--font-head); font-size: clamp(22px, 5vw, 32px);
-      font-weight: 900; line-height: 1.25; color: var(--black);
-      margin-bottom: 14px; letter-spacing: -0.5px;
-    }
-    .article-title em { color: var(--navy); font-style: normal; }
-    .article-subtitle {
-      font-size: 18px; font-weight: 400; color: var(--gray-600);
-      line-height: 1.5; margin-bottom: 18px; border-left: 3px solid var(--gold);
-      padding-left: 14px;
+    /* SUBTITLE */
+    .subtitle {
+      font-size: 16px; color: #555; line-height: 1.6;
+      border-left: 4px solid #C55A11; padding-left: 12px;
+      margin-bottom: 16px;
     }
 
-    /* ── BYLINE ── */
+    /* BYLINE */
     .byline {
-      display: flex; align-items: center; gap: 12px;
-      padding: 14px 0; border-top: 1px solid var(--gray-200);
-      border-bottom: 1px solid var(--gray-200); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 0; margin-bottom: 16px;
+      border-top: 1px solid #eee; border-bottom: 1px solid #eee;
     }
-    .byline-avatar {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: var(--navy-light); display: flex; align-items: center;
-      justify-content: center; font-family: var(--font-head);
-      font-size: 16px; font-weight: 700; color: var(--navy); flex-shrink: 0;
-      overflow: hidden;
+    .byline-av {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #1F4E79; display: flex; align-items: center;
+      justify-content: center; font-size: 13px; font-weight: 700;
+      color: white; flex-shrink: 0; overflow: hidden;
     }
-    .byline-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .byline-info { flex: 1; }
-    .byline-name { font-size: 13px; font-weight: 700; color: var(--black); }
-    .byline-meta { font-size: 11px; color: var(--gray-400); margin-top: 1px; }
-    .byline-readers { font-size: 11px; color: var(--gray-600); text-align: right; }
+    .byline-av img { width: 100%; height: 100%; object-fit: cover; }
+    .byline-name { font-size: 12px; font-weight: 700; color: #111; }
+    .byline-meta { font-size: 10px; color: #aaa; }
+    .byline-readers { font-size: 10px; color: #555; margin-left: auto; }
 
-    /* ── SHARE ── */
-    .share-bar {
-      display: flex; gap: 8px; margin-bottom: 22px;
-    }
+    /* SHARE */
+    .share-row { display: flex; gap: 8px; margin-bottom: 18px; }
     .share-btn {
-      display: flex; align-items: center; gap: 6px;
-      padding: 7px 14px; border-radius: 3px; font-size: 12px;
-      font-weight: 700; text-decoration: none; cursor: pointer; border: none;
+      display: flex; align-items: center; gap: 5px;
+      padding: 7px 12px; border-radius: 3px;
+      font-size: 12px; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer;
     }
     .share-fb { background: #1877F2; color: white; }
     .share-wa { background: #25D366; color: white; }
-    .share-count { background: var(--gray-100); color: var(--gray-600); font-size: 11px; margin-left: auto; display: flex; align-items: center; }
-
-    /* ── IMAGE PLACEHOLDER ── */
-    .img-placeholder {
-      width: 100%; background: var(--gray-100);
-      border: 2px dashed var(--gray-300, #ccc);
-      border-radius: 4px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      padding: 24px 16px; text-align: center; margin: 20px 0;
-    }
-    .img-placeholder-icon { font-size: 36px; margin-bottom: 8px; }
-    .img-placeholder-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-    .img-placeholder-size { font-size: 11px; color: var(--gray-400); margin-bottom: 10px; }
-    .img-placeholder-prompt {
-      background: var(--white); border: 1px solid var(--gray-200);
-      border-radius: 4px; padding: 10px 12px; text-align: left;
-      font-size: 11px; color: var(--gray-600); line-height: 1.5; width: 100%;
-    }
-    .img-placeholder-prompt strong { color: var(--navy); display: block; margin-bottom: 4px; }
-
-    /* ── ARTICLE BODY ── */
-    .article-body { color: var(--gray-800); }
-    .article-body p { margin-bottom: 20px; font-size: 18px; line-height: 1.8; }
-    .article-body p.lead {
-      font-size: 20px; font-weight: 600; color: var(--black);
-      border-left: 4px solid var(--gold); padding-left: 16px;
-      line-height: 1.6;
+    .share-count {
+      background: #f5f5f5; color: #666;
+      font-size: 11px; margin-left: auto;
+      display: flex; align-items: center; padding: 7px 12px;
+      border-radius: 3px;
     }
 
-    /* ── SECTION TITLE ── */
-    .section-title {
-      font-family: var(--font-head); font-size: 20px; font-weight: 700;
-      color: var(--navy); margin: 36px 0 14px;
-      padding-bottom: 8px; border-bottom: 2px solid var(--navy-light);
+    /* IMAGE */
+    .img-wrap {
+      width: 100%; margin: 16px 0;
+      border-radius: 4px; overflow: hidden;
+      background: #f5f5f5;
+    }
+    .img-wrap img {
+      width: 100%; display: block;
+      object-fit: cover;
+    }
+    .img-caption {
+      font-size: 11px; color: #999; text-align: center;
+      padding: 6px 10px; background: #f9f9f9;
+      border-top: 1px solid #eee; font-style: italic;
     }
 
-    /* ── PULL QUOTE ── */
-    .pull-quote {
-      background: var(--navy); color: var(--white);
-      padding: 20px 24px; margin: 28px 0; border-radius: 4px;
+    /* BODY TEXT */
+    .p { font-size: 17px; line-height: 1.8; color: #222; margin-bottom: 18px; }
+    .p strong { color: #111; }
+    .p em { color: #444; }
+    .p-lead {
+      font-size: 18px; font-weight: 600; color: #111;
+      border-left: 4px solid #C55A11; padding-left: 14px;
+      margin-bottom: 20px; line-height: 1.6;
+    }
+
+    /* SECTION TITLE */
+    .sec-title {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 19px; font-weight: 700; color: #1F4E79;
+      margin: 32px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e8eef5;
+    }
+
+    /* PULL QUOTE */
+    .pull {
+      background: #1F4E79; padding: 20px 22px;
+      margin: 24px 0; border-radius: 4px; position: relative;
+    }
+    .pull::before {
+      content: '"';
+      font-family: 'Merriweather', serif; font-size: 72px;
+      color: rgba(255,255,255,0.12); position: absolute;
+      top: -8px; left: 14px; line-height: 1;
+    }
+    .pull p {
+      font-family: 'Merriweather', serif;
+      font-size: 17px; font-style: italic; line-height: 1.5;
+      color: white; position: relative; z-index: 1; margin-bottom: 8px;
+    }
+    .pull-author {
+      font-size: 11px; color: rgba(255,255,255,0.55);
+      font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    }
+
+    /* BOXES */
+    .box-red {
+      background: #fff0f0; border-left: 4px solid #cc0000;
+      border-radius: 0 4px 4px 0; padding: 16px 18px; margin: 20px 0;
+    }
+    .box-red p { font-size: 16px; color: #111; margin: 0; line-height: 1.6; }
+
+    .box-blue {
+      background: #e8eef5; border-left: 4px solid #1F4E79;
+      border-radius: 0 4px 4px 0; padding: 16px 18px; margin: 20px 0;
+    }
+    .box-blue p { font-size: 16px; color: #111; margin: 0; line-height: 1.6; }
+
+    .box-green {
+      background: #eaf5ef; border-left: 4px solid #1a7a4a;
+      border-radius: 0 4px 4px 0; padding: 16px 18px; margin: 20px 0;
+    }
+    .box-green p { font-size: 16px; color: #111; margin: 0; line-height: 1.6; }
+
+    .box-gold {
+      background: #fff8ee; border-left: 4px solid #C55A11;
+      border-radius: 0 4px 4px 0; padding: 16px 18px; margin: 20px 0;
+    }
+    .box-gold p { font-size: 16px; color: #111; margin: 0; line-height: 1.6; }
+
+    /* REVELATION */
+    .revelation {
+      background: #1F4E79;
+      border-radius: 6px; padding: 22px 20px;
+      margin: 24px 0; text-align: center;
+    }
+    .rev-tag {
+      display: inline-block; background: #C55A11; color: white;
+      font-size: 9px; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; padding: 4px 10px;
+      border-radius: 2px; margin-bottom: 12px;
+    }
+    .rev-title {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(16px, 4vw, 20px);
+      font-weight: 900; color: white; line-height: 1.4; margin-bottom: 10px;
+    }
+    .rev-title em { color: #ffc973; font-style: normal; }
+    .rev-body { font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.6; }
+
+    /* COMPARE TABLE */
+    .compare { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+    .compare th {
+      background: #1F4E79; color: white;
+      padding: 11px 13px; text-align: left; font-size: 12px;
+    }
+    .compare td { padding: 10px 13px; border-bottom: 1px solid #eee; }
+    .compare tr:nth-child(even) td { background: #f8f8f8; }
+    .no { color: #cc0000; font-weight: 700; }
+    .yes { color: #1a7a4a; font-weight: 700; }
+
+    /* STEPS */
+    .steps { margin: 20px 0; }
+    .step {
+      display: flex; gap: 14px; margin-bottom: 14px;
+      background: #f8f8f8; border-radius: 6px; padding: 16px;
+      border-left: 4px solid #1F4E79;
+    }
+    .step-n {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #1F4E79; color: white;
+      font-weight: 900; font-size: 17px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-title { font-size: 14px; font-weight: 700; color: #1F4E79; margin-bottom: 3px; }
+    .step-body { font-size: 14px; color: #555; line-height: 1.5; margin: 0; }
+
+    /* INGREDIENTS */
+    .ingr-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px; margin: 16px 0;
+    }
+    .ingr-card {
+      background: #f5f5f5; border-radius: 6px; padding: 14px 10px;
+      text-align: center; border-top: 3px solid #1F4E79;
+    }
+    .ingr-icon { font-size: 24px; margin-bottom: 5px; }
+    .ingr-name { font-size: 11px; font-weight: 700; color: #1F4E79; margin-bottom: 3px; }
+    .ingr-desc { font-size: 10px; color: #777; line-height: 1.4; }
+
+    /* TIMELINE */
+    .timeline { margin: 20px 0; }
+    .tl {
+      display: flex; gap: 12px; margin-bottom: 12px;
       position: relative;
     }
-    .pull-quote::before {
-      content: '"'; font-family: var(--font-head); font-size: 80px;
-      color: rgba(255,255,255,0.15); position: absolute; top: -10px; left: 16px;
-      line-height: 1;
+    .tl::after {
+      content: ''; position: absolute;
+      left: 19px; top: 42px; bottom: -12px;
+      width: 2px; background: #e0e0e0;
     }
-    .pull-quote p {
-      font-family: var(--font-head); font-size: 18px !important;
-      font-style: italic; line-height: 1.5; color: var(--white) !important;
-      position: relative; z-index: 1; margin: 0 !important;
-    }
-    .pull-quote-author {
-      font-size: 12px; color: rgba(255,255,255,0.6);
-      margin-top: 10px; font-style: normal; font-weight: 700;
-      letter-spacing: 1px; text-transform: uppercase;
-    }
-
-    /* ── HIGHLIGHT BOX ── */
-    .highlight-box {
-      background: var(--gold-light); border-left: 4px solid var(--gold);
-      padding: 18px 20px; margin: 24px 0; border-radius: 0 4px 4px 0;
-    }
-    .highlight-box p { font-size: 17px !important; color: var(--black) !important; margin: 0 !important; }
-    .highlight-box strong { color: var(--gold); }
-
-    /* ── WARNING BOX ── */
-    .warning-box {
-      background: var(--red-light); border-left: 4px solid var(--red);
-      padding: 18px 20px; margin: 24px 0; border-radius: 0 4px 4px 0;
-    }
-    .warning-box p { font-size: 17px !important; color: var(--black) !important; margin: 0 !important; }
-
-    /* ── SUCCESS BOX ── */
-    .success-box {
-      background: var(--green-light); border-left: 4px solid var(--green);
-      padding: 18px 20px; margin: 24px 0; border-radius: 0 4px 4px 0;
-    }
-    .success-box p { font-size: 17px !important; color: var(--black) !important; margin: 0 !important; }
-
-    /* ── REVELATION BOX (elemento de curiosidade) ── */
-    .revelation-box {
-      background: linear-gradient(135deg, #1F4E79 0%, #2E75B6 100%);
-      color: white; padding: 28px 24px; margin: 32px 0; border-radius: 6px;
-      text-align: center; position: relative; overflow: hidden;
-    }
-    .revelation-box::before {
-      content: ''; position: absolute; top: -40px; right: -40px;
-      width: 120px; height: 120px; border-radius: 50%;
-      background: rgba(255,255,255,0.05);
-    }
-    .revelation-tag {
-      display: inline-block; background: var(--gold); color: white;
-      font-size: 10px; font-weight: 800; letter-spacing: 2px;
-      text-transform: uppercase; padding: 4px 12px; border-radius: 2px;
-      margin-bottom: 14px;
-    }
-    .revelation-title {
-      font-family: var(--font-head); font-size: clamp(18px, 4vw, 24px);
-      font-weight: 900; line-height: 1.3; margin-bottom: 12px;
-      color: white;
-    }
-    .revelation-title em { color: var(--gold); font-style: normal; }
-    .revelation-body { font-size: 15px; color: rgba(255,255,255,0.85); line-height: 1.6; }
-
-    /* ── COMPARISON TABLE ── */
-    .compare-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 15px; }
-    .compare-table th {
-      background: var(--navy); color: white; padding: 12px 14px;
-      text-align: left; font-size: 13px; font-weight: 700;
-    }
-    .compare-table th:first-child { border-radius: 4px 0 0 0; }
-    .compare-table th:last-child { border-radius: 0 4px 0 0; }
-    .compare-table td { padding: 11px 14px; border-bottom: 1px solid var(--gray-200); }
-    .compare-table tr:nth-child(even) td { background: var(--gray-100); }
-    .compare-table .no { color: var(--red); font-weight: 700; }
-    .compare-table .yes { color: var(--green); font-weight: 700; }
-
-    /* ── MECHANISM STEPS ── */
-    .steps { margin: 28px 0; }
-    .step {
-      display: flex; gap: 16px; margin-bottom: 20px;
-      background: var(--gray-100); border-radius: 6px; padding: 18px;
-      border-left: 4px solid var(--navy);
-    }
-    .step-num {
+    .tl:last-child::after { display: none; }
+    .tl-wk {
       width: 40px; height: 40px; border-radius: 50%;
-      background: var(--navy); color: white;
-      font-family: var(--font-head); font-size: 18px; font-weight: 900;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      background: #1F4E79; color: white;
+      font-size: 10px; font-weight: 700;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      line-height: 1.1; text-align: center; flex-shrink: 0;
     }
-    .step-content {}
-    .step-title { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-    .step-text { font-size: 15px; color: var(--gray-600); line-height: 1.6; margin: 0; }
+    .tl-body { background: #f5f5f5; border-radius: 6px; padding: 12px 14px; flex: 1; }
+    .tl-title { font-size: 13px; font-weight: 700; color: #111; margin-bottom: 3px; }
+    .tl-txt { font-size: 13px; color: #555; font-style: italic; line-height: 1.5; margin: 0; }
 
-    /* ── TIMELINE (recuperación Ángela) ── */
-    .timeline { margin: 28px 0; }
-    .timeline-item {
-      display: flex; gap: 16px; margin-bottom: 16px; position: relative;
+    /* TESTIMONIALS */
+    .testi {
+      background: #f8f8f8; border-left: 3px solid #C55A11;
+      border-radius: 0 6px 6px 0; padding: 16px; margin-bottom: 12px;
     }
-    .timeline-item::before {
-      content: ''; position: absolute; left: 19px; top: 40px;
-      bottom: -16px; width: 2px; background: var(--gray-200);
-    }
-    .timeline-item:last-child::before { display: none; }
-    .timeline-week {
-      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-      background: var(--navy); color: white; font-size: 11px;
-      font-weight: 700; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; line-height: 1.1;
-      text-align: center;
-    }
-    .timeline-body {
-      background: var(--gray-100); border-radius: 6px;
-      padding: 14px 16px; flex: 1;
-    }
-    .timeline-title { font-size: 14px; font-weight: 700; color: var(--black); margin-bottom: 3px; }
-    .timeline-text { font-size: 14px; color: var(--gray-600); line-height: 1.5; margin: 0; }
-
-    /* ── INGREDIENTS ── */
-    .ingredients-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px; margin: 24px 0;
-    }
-    .ingredient-card {
-      background: var(--gray-100); border-radius: 6px; padding: 16px 12px;
-      text-align: center; border-top: 3px solid var(--navy);
-    }
-    .ingredient-icon { font-size: 28px; margin-bottom: 6px; }
-    .ingredient-name { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-    .ingredient-benefit { font-size: 11px; color: var(--gray-600); line-height: 1.4; }
-
-    /* ── PRODUCT BOX (oferta) ── */
-    .product-box {
-      background: var(--white); border: 2px solid var(--navy);
-      border-radius: 8px; overflow: hidden; margin: 32px 0;
-    }
-    .product-box-header {
-      background: var(--navy); color: white; padding: 14px 20px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .product-box-header-title { font-size: 13px; font-weight: 700; }
-    .product-box-badge {
-      background: var(--gold); color: white;
-      font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 2px;
-    }
-    .product-box-body { padding: 20px; }
-    .product-box-name {
-      font-family: var(--font-head); font-size: 20px; font-weight: 900;
-      color: var(--black); margin-bottom: 6px;
-    }
-    .product-box-tagline { font-size: 14px; color: var(--gray-600); margin-bottom: 16px; }
-    .price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
-    .price-original { font-size: 15px; color: var(--gray-400); text-decoration: line-through; }
-    .price-current { font-size: 32px; font-weight: 700; color: var(--green); line-height: 1; }
-    .price-discount {
-      background: var(--red); color: white; font-size: 12px;
-      font-weight: 700; padding: 3px 8px; border-radius: 2px;
-    }
-    .price-sub { font-size: 12px; color: var(--gray-400); margin-bottom: 20px; }
-
-    /* ── TIMER ── */
-    .timer-box {
-      background: var(--red-light); border: 1px solid #fcc;
-      border-radius: 4px; padding: 10px 14px; margin-bottom: 16px;
-      display: flex; align-items: center; gap: 10px;
-    }
-    .timer-label { font-size: 12px; color: var(--red); font-weight: 600; flex: 1; }
-    .timer-display {
-      font-family: monospace; font-size: 20px; font-weight: 700;
-      color: var(--red); letter-spacing: 2px;
-    }
-
-    /* ── CTA BUTTON ── */
-    .cta-btn {
-      display: block; background: var(--green);
-      color: white; text-decoration: none; text-align: center;
-      padding: 18px 20px; border-radius: 4px; font-size: 16px;
-      font-weight: 700; line-height: 1.3; margin-bottom: 12px;
-      transition: background 0.2s; cursor: pointer; border: none; width: 100%;
-    }
-    .cta-btn:hover { background: #155d39; }
-    .cta-btn span { display: block; font-size: 12px; font-weight: 400; opacity: 0.85; margin-top: 3px; }
-
-    .trust-row {
-      display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px;
-    }
-    .trust-item {
-      display: flex; align-items: center; gap: 5px;
-      font-size: 11px; color: var(--gray-600);
-      background: var(--gray-100); padding: 5px 10px; border-radius: 3px;
-    }
-    .trust-item svg { width: 13px; height: 13px; fill: var(--green); }
-
-    /* ── TESTIMONIALS ── */
-    .testimonials { margin: 28px 0; }
-    .testimonial {
-      background: var(--gray-100); border-radius: 6px;
-      padding: 18px; margin-bottom: 14px;
-      border-left: 3px solid var(--gold);
-    }
-    .testi-stars { display: flex; gap: 2px; margin-bottom: 10px; }
-    .testi-stars svg { width: 14px; height: 14px; fill: var(--gold); }
-    .testi-text { font-size: 15px; color: var(--gray-800); line-height: 1.6; font-style: italic; margin-bottom: 12px; }
-    .testi-author { display: flex; align-items: center; gap: 10px; }
-    .testi-avatar {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: var(--navy); color: white; font-weight: 700;
-      font-size: 14px; display: flex; align-items: center; justify-content: center;
+    .testi-stars { display: flex; gap: 2px; margin-bottom: 8px; }
+    .testi-stars svg { width: 13px; height: 13px; fill: #C55A11; }
+    .testi-txt { font-size: 15px; color: #333; font-style: italic; line-height: 1.6; margin-bottom: 10px; }
+    .testi-author { display: flex; align-items: center; gap: 8px; }
+    .testi-av {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #1F4E79; color: white; font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
       flex-shrink: 0; overflow: hidden;
     }
-    .testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .testi-name { font-size: 13px; font-weight: 700; color: var(--black); }
-    .testi-verified { font-size: 11px; color: var(--green); }
-    .testi-badge {
-      margin-left: auto; background: var(--navy-light); color: var(--navy);
-      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 2px;
+    .testi-av img { width: 100%; height: 100%; object-fit: cover; }
+    .testi-name { font-size: 12px; font-weight: 700; color: #111; }
+    .testi-check { font-size: 10px; color: #1a7a4a; }
+
+    /* HOW TO TAKE */
+    .how-to { margin: 20px 0; }
+    .how-step {
+      display: flex; gap: 12px; align-items: flex-start;
+      margin-bottom: 12px; background: #f8f8f8;
+      border-radius: 6px; padding: 14px;
+    }
+    .how-n {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #1a7a4a; color: white; font-weight: 900; font-size: 16px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .how-txt { font-size: 15px; color: #222; margin: 0; line-height: 1.5; }
+
+    /* URGENCY */
+    .urgency {
+      background: #fff3e8; border: 1.5px solid #C55A11;
+      border-radius: 6px; padding: 16px; margin: 20px 0; text-align: center;
+    }
+    .urgency p { font-size: 16px; color: #111; margin: 0; line-height: 1.6; }
+    .urgency strong { color: #C55A11; }
+
+    /* TRANSPORTADORAS */
+    .transport {
+      border-top: 1px solid #eee; padding-top: 12px; margin-top: 14px;
+    }
+    .transport-label {
+      font-size: 10px; color: #aaa; text-align: center;
+      font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .transport-row {
+      display: flex; justify-content: center;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .transport-item {
+      background: #f5f5f5; border-radius: 3px;
+      padding: 5px 10px; font-size: 11px; font-weight: 700; color: #333;
     }
 
-    /* ── FINAL CTA WRAP ── */
-    .cta-wrap { margin: 32px 0; }
-    .cta-wrap .cta-btn { font-size: 18px; padding: 20px; }
-    .cta-sub { font-size: 13px; color: var(--gray-600); text-align: center; margin-top: 10px; }
+    /* PRODUCT BOX */
+    .product-box {
+      border: 2px solid #1F4E79; border-radius: 8px;
+      overflow: hidden; margin: 28px 0;
+    }
+    .product-box-head {
+      background: #1F4E79; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .product-box-head-txt { font-size: 12px; font-weight: 700; color: white; }
+    .product-box-badge {
+      background: #C55A11; color: white;
+      font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 2px;
+    }
+    .product-box-body { padding: 20px 18px; }
+    .product-img { width: 100%; max-width: 260px; display: block; margin: 0 auto 16px; }
+    .product-name {
+      font-family: 'Merriweather', serif;
+      font-size: 20px; font-weight: 900; color: #111; margin-bottom: 4px; text-align: center;
+    }
+    .product-tag { font-size: 12px; color: #777; text-align: center; margin-bottom: 16px; }
+    .price-row { display: flex; align-items: baseline; gap: 10px; justify-content: center; margin-bottom: 4px; }
+    .price-old { font-size: 15px; color: #aaa; text-decoration: line-through; }
+    .price-new { font-size: 34px; font-weight: 700; color: #1a7a4a; }
+    .price-off { background: #cc0000; color: white; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 2px; }
+    .price-sub { font-size: 12px; color: #999; text-align: center; margin-bottom: 16px; }
 
-    /* ── DISCLAIMER ── */
-    .article-footer { border-top: 1px solid var(--gray-200); padding: 20px 0; margin-top: 32px; }
-    .disclaimer { font-size: 11px; color: var(--gray-400); line-height: 1.6; }
+    /* TIMER */
+    .timer {
+      background: #fff0f0; border: 1px solid #fcc;
+      border-radius: 4px; padding: 9px 12px; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .timer-lbl { font-size: 12px; color: #cc0000; font-weight: 600; flex: 1; }
+    .timer-num { font-family: monospace; font-size: 20px; font-weight: 700; color: #cc0000; letter-spacing: 2px; }
 
-    /* ── PORTAL FOOTER ── */
+    /* CTA */
+    .cta-main {
+      display: block; background: #1a7a4a; color: white;
+      text-align: center; padding: 18px 16px; border-radius: 4px;
+      font-size: 16px; font-weight: 700; text-decoration: none;
+      margin-bottom: 10px; line-height: 1.3; border: none; cursor: pointer; width: 100%;
+    }
+    .cta-main:hover { background: #155d39; }
+    .cta-main span { display: block; font-size: 11px; font-weight: 400; opacity: 0.85; margin-top: 3px; }
+    .cta-secondary {
+      display: block; background: white; color: #1F4E79;
+      text-align: center; padding: 13px 16px; border-radius: 4px;
+      font-size: 14px; font-weight: 700; text-decoration: none;
+      border: 2px solid #1F4E79; margin-bottom: 12px;
+      cursor: pointer; width: 100%;
+    }
+
+    /* TRUST */
+    .trust-row {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      justify-content: center; margin-bottom: 10px;
+    }
+    .trust-item {
+      font-size: 11px; color: #555; background: #f5f5f5;
+      padding: 5px 9px; border-radius: 3px;
+    }
+
+    /* OFFICIAL STORE NOTE */
+    .official-note {
+      background: #1F4E79; border-radius: 4px;
+      padding: 10px 14px; text-align: center; margin-bottom: 12px;
+    }
+    .official-note p { font-size: 12px; color: rgba(255,255,255,0.9); margin: 0; }
+    .official-note strong { color: #ffc973; }
+
+    /* DISCLAIMER */
+    .disclaimer {
+      font-size: 10px; color: #bbb; line-height: 1.6;
+      padding-top: 14px; border-top: 1px solid #eee; margin-top: 10px;
+    }
+
+    /* FOOTER */
     .portal-footer {
-      background: var(--navy); color: rgba(255,255,255,0.6);
-      text-align: center; padding: 20px;
+      background: #1F4E79; padding: 18px; text-align: center;
     }
-    .portal-footer-logo {
-      font-family: var(--font-head); font-size: 18px; font-weight: 900;
-      color: white; margin-bottom: 4px;
+    .footer-logo {
+      font-family: 'Merriweather', serif;
+      font-size: 18px; font-weight: 900; color: white; margin-bottom: 3px;
     }
-    .portal-footer-logo span { color: var(--gold); }
-    .portal-footer-sub { font-size: 11px; }
+    .footer-logo span { color: #C55A11; }
+    .footer-sub { font-size: 10px; color: rgba(255,255,255,0.45); }
 
-    /* ── MOBILE ── */
+    /* ── MOBILE FIRST ── */
     @media (max-width: 600px) {
-      body { font-size: 17px; }
-      .article-title { font-size: 22px; }
-      .ingredients-grid { grid-template-columns: repeat(2, 1fr); }
-      .compare-table { font-size: 13px; }
-      .compare-table td, .compare-table th { padding: 8px 10px; }
+      body { font-size: 16px; }
+      .wrap { box-shadow: none; }
+      .article { padding: 16px 14px 80px; }
+
+      /* Headline maior impacto */
+      .headline { font-size: 21px; letter-spacing: -0.2px; }
+      .subtitle { font-size: 15px; }
+      .p { font-size: 16px; }
+      .p-lead { font-size: 17px; }
+      .sec-title { font-size: 17px; }
+
+      /* Byline compacto */
+      .byline-readers { display: none; }
+
+      /* Imagens ocupam 100% sem margem */
+      .img-wrap { margin: 14px -14px; border-radius: 0; }
+      .img-wrap img { width: 100%; }
+
+      /* Pull quote mais compacto */
+      .pull { padding: 16px 16px; }
+      .pull p { font-size: 16px; }
+
+      /* Revelation compacto */
+      .revelation { padding: 18px 14px; }
+      .rev-title { font-size: 17px; }
+      .rev-body { font-size: 13px; }
+
+      /* Compare table scroll horizontal */
+      .compare-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -14px; padding: 0 14px; }
+      .compare { font-size: 13px; min-width: 480px; }
+      .compare td, .compare th { padding: 9px 10px; }
+
+      /* Steps compactos */
+      .step { padding: 13px; gap: 11px; }
+      .step-n { width: 34px; height: 34px; font-size: 15px; }
+      .step-title { font-size: 13px; }
+      .step-body { font-size: 13px; }
+
+      /* Ingredientes 3 colunas no mobile */
+      .ingr-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .ingr-card { padding: 11px 8px; }
+      .ingr-icon { font-size: 20px; }
+      .ingr-name { font-size: 10px; }
+      .ingr-desc { font-size: 9px; }
+
+      /* Timeline compacta */
+      .tl-wk { width: 36px; height: 36px; font-size: 9px; }
+      .tl-body { padding: 10px 12px; }
+      .tl-title { font-size: 13px; }
+      .tl-txt { font-size: 13px; }
+
+      /* Testimonials */
+      .testi-txt { font-size: 14px; }
+
+      /* Product box */
+      .product-box-body { padding: 16px 14px; }
+      .product-name { font-size: 18px; }
+      .price-new { font-size: 30px; }
+      .cta-main { font-size: 15px; padding: 16px 14px; }
+      .cta-secondary { font-size: 13px; padding: 12px 14px; }
+
+      /* Trust items wrap melhor */
+      .trust-row { gap: 5px; }
+      .trust-item { font-size: 10px; padding: 4px 7px; }
+
+      /* Boxes */
+      .box-red, .box-blue, .box-green, .box-gold { padding: 13px 14px; }
+      .box-red p, .box-blue p, .box-green p, .box-gold p { font-size: 15px; }
+
+      /* How-to */
+      .how-step { padding: 12px; }
+      .how-txt { font-size: 14px; }
+
+      /* Sticky mais alto para não cobrir botão */
+      #sticky { padding: 8px 12px; }
+      .sticky-btn { padding: 9px 12px; font-size: 11px; }
+    }
+
+    /* Telas muito pequenas (ex: Galaxy A series) */
+    @media (max-width: 360px) {
+      .headline { font-size: 19px; }
+      .article { padding: 14px 12px 80px; }
+      .ingr-grid { grid-template-columns: repeat(2, 1fr); }
+      .price-new { font-size: 28px; }
     }
   </style>
 </head>
 <body>
 
-<!-- READING PROGRESS -->
-<div class="reading-progress" id="readingProgress"></div>
+<div id="progress"></div>
 
-<!-- READER NOTIF -->
-<div class="reader-notif" id="readerNotif">
-  <div class="reader-notif-dot"></div>
-  <div><strong id="readerCount">14</strong> personas leyendo ahora</div>
+<div id="rnotif">
+  <div class="rnotif-dot"></div>
+  <div><strong id="rcount">14</strong> personas leyendo</div>
 </div>
 
-<!-- STICKY BAR -->
-<div class="sticky-bar" id="stickyBar">
-  <div class="sticky-bar-text">
-    <div class="sticky-bar-title">Calcitrin Gold — 60 Comprimidos</div>
-    <div class="sticky-bar-price">Precio especial: <strong>$119.900</strong> · Paga al recibir</div>
+<div id="sticky">
+  <div class="sticky-txt">
+    <div class="sticky-name">Calcitrin Gold — 60 Comprimidos</div>
+    <div class="sticky-price">Precio especial: <strong>$99.900</strong> · Paga al recibir</div>
   </div>
-  <a href="TU_ENLACE_TIENDA_AQUI" class="sticky-bar-btn">Pedir →</a>
+  <a href="https://68c981-6f.myshopify.com/products/calcitrin-gold-60-comprimidos-dolor-articular" class="sticky-btn">Ir a la tienda →</a>
 </div>
 
-<!-- TOP BAR -->
-<div class="top-bar">
-  <span class="top-bar-label">Salud</span>
-  <span class="top-bar-text">Lo que su médico probablemente nunca le explicó sobre el dolor de rodilla</span>
-</div>
+<div class="wrap">
 
-<!-- PORTAL HEADER -->
-<header class="portal-header">
-  <div class="portal-header-inner">
-    <a href="#" class="portal-logo">
-      <div class="portal-logo-main">Bienestar<span>Hoy</span></div>
-      <span class="portal-logo-sub">Colombia · Salud & Vida</span>
+  <div class="top-bar">
+    <span class="top-bar-badge">Urgente</span>
+    <span class="top-bar-txt">Miles de colombianos están usando esto para acabar con el dolor articular</span>
+  </div>
+
+  <div class="portal-head">
+    <a href="#" class="logo-main">
+      Bienestar<span>Hoy</span>
+      <span class="logo-sub">Colombia · Salud & Vida</span>
     </a>
-    <div class="portal-live">
-      <div class="portal-live-dot"></div>
-      En vivo
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      <span>En vivo</span>
     </div>
   </div>
-</header>
 
-<!-- NAV -->
-<nav class="portal-nav">
-  <div class="portal-nav-inner">
+  <nav class="portal-nav">
     <a href="#">Inicio</a>
     <a href="#" class="active">Salud</a>
     <a href="#">Nutrición</a>
     <a href="#">Movimiento</a>
     <a href="#">Familia</a>
-    <a href="#">Bienestar</a>
-  </div>
-</nav>
+  </nav>
 
-<main>
-<article>
+  <div class="article">
 
-  <!-- ARTICLE HEADER -->
-  <header class="article-header">
-    <span class="article-category">Reumatología · Informe Especial</span>
-    <h1 class="article-title">
-      Reumatólogo de Medellín revela por qué el ibuprofeno <em>nunca cura</em> el dolor de rodilla — y la proteína intacta del pollo que está devolviendo la movilidad a miles de colombianos mayores de 55 años
+    <span class="art-badge">Reumatología · Informe especial</span>
+
+    <h1 class="headline">
+      Descubrimos por qué <em>todo lo que probó para el dolor no funcionó</em> — y el suplemento importado que miles de colombianos están usando para acabar con él de verdad
     </h1>
-    <p class="article-subtitle">
-      "Ángela Martínez llevaba 4 años sin poder arrodillarse. Lo que el Dr. Ricardo Vargas descubrió cambió todo — y usted probablemente nunca había escuchado esto antes."
-    </p>
 
-    <!-- BYLINE -->
-    <div class="byline">
-      <div class="byline-avatar">
-        <!-- REEMPLAZAR con foto real del Dr. Vargas generada por IA -->
-        <!-- Prompt: "Professional portrait of a Colombian male doctor, 55 years old, dark salt-and-pepper hair, warm brown skin, white medical coat, stethoscope, neutral background, confident warm smile, 4K headshot" -->
-        RV
-      </div>
-      <div class="byline-info">
-        <div class="byline-name">Dr. Ricardo Vargas · Reumatólogo</div>
-        <div class="byline-meta">Medellín, Antioquia · Actualizado: <span id="artDate"></span></div>
-      </div>
-      <div class="byline-readers" id="bylineReaders">14 personas leyendo ahora</div>
+    <div class="subtitle">
+      "No lo encontrará en ninguna farmacia. No necesita receta. Y después de leer esto, va a entender por qué nada anterior pudo funcionar — y por qué esto sí."
     </div>
 
-    <!-- SHARE -->
-    <div class="share-bar">
+    <div class="byline">
+      <div class="byline-av">
+        <img src="https://cdn.shopify.com/s/files/1/0641/6154/6438/files/drvargas.webp?v=1777579214" alt="Dr. Ricardo Vargas">
+      </div>
+      <div style="flex:1;">
+        <div class="byline-name">Dr. Ricardo Vargas · Reumatólogo</div>
+        <div class="byline-meta">Medellín, Antioquia · <span id="artdate"></span></div>
+      </div>
+      <div class="byline-readers" id="breaders">14 personas leyendo</div>
+    </div>
+
+    <div class="share-row">
       <a class="share-btn share-fb" href="#">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
         Compartir
       </a>
       <a class="share-btn share-wa" href="#">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
         WhatsApp
       </a>
-      <div class="share-count share-btn">📖 <span id="shareCount">2.847</span> lecturas</div>
-    </div>
-  </header>
-
-  <!-- IMAGEN PRINCIPAL -->
-  <div class="img-placeholder" style="min-height:220px;">
-    <div class="img-placeholder-icon">🖼️</div>
-    <div class="img-placeholder-title">IMAGEN PRINCIPAL DEL ARTÍCULO</div>
-    <div class="img-placeholder-size">Tamaño: 780 × 440 px · Formato: JPG</div>
-    <div class="img-placeholder-prompt">
-      <strong>📌 Prompt para ChatGPT (adjuntar foto del frasco):</strong>
-      "A warm, natural photograph of a Colombian grandmother, approximately 63 years old, with gray-streaked dark hair, sitting at a wooden kitchen table in the morning light. In front of her: a supplement bottle labeled CALCITRIN GOLD (white bottle, golden lid, dark blue label), a glass of water, and two white oval tablets on a small plate. She looks relieved and hopeful, hands wrapped around a coffee mug. Blurred warm Colombian home interior in background. Authentic, non-commercial feel. 4K."
-    </div>
-  </div>
-
-  <!-- ARTICLE BODY -->
-  <div class="article-body">
-
-    <p class="lead">
-      Llevo 20 años siendo reumatólogo en Medellín. Y durante 17 de esos años, les fallé a mis pacientes. No porque no me importaran. Sino porque les recetaba lo mismo que me habían enseñado.
-    </p>
-
-    <p>
-      Ibuprofeno. Inyecciones de corticoides. Reposo. Fisioterapia. Y ellos volvían. <strong>Siempre volvían.</strong> Con el mismo dolor, o peor.
-    </p>
-
-    <p>
-      Hasta que una paciente — doña Carmen, 67 años, de Envigado — me dijo algo que no pude olvidar:
-    </p>
-
-    <div class="pull-quote">
-      <p>"Doctor, yo no vengo aquí a quejarme. Vengo porque usted es lo único que me queda. Y necesito que encuentre la respuesta, porque yo ya no aguanto más."</p>
-      <div class="pull-quote-author">— Doña Carmen, 67 años · Envigado, Antioquia</div>
+      <div class="share-count">📖 <span id="reads">2.914</span> lecturas</div>
     </div>
 
-    <p>
-      Esa noche no dormí.
-    </p>
-
-    <p>
-      Y lo que encontré en las semanas siguientes cambió todo lo que creía saber sobre el dolor articular. <strong>Y cambiará lo que usted cree también.</strong>
-    </p>
-
-    <!-- ── BLOQUE 1: EL ESPEJO ── -->
-    <h2 class="section-title">¿Le suena familiar esta mañana?</h2>
-
-    <p>
-      Son las 6 de la mañana. Usted abre los ojos y se queda quieto un momento — no porque quiera, sino porque sabe que tiene que esperar. Esperar que las rodillas "calienten" antes de poder levantarse.
-    </p>
-    <p>
-      Ya lleva años con eso. Esa rigidez que dura 20, 30 minutos. Ese dolor sordo que empieza antes de poner el pie en el suelo.
-    </p>
-    <p>
-      Ha tomado ibuprofeno. Cremas. Le han puesto inyecciones. Ha descansado. Ha hecho fisioterapia. Y el dolor vuelve. <strong>Siempre vuelve.</strong>
-    </p>
-
-    <div class="warning-box">
-      <p>🚨 <strong>Si esto le pasa a usted, no es su culpa.</strong> Y no es que no se haya esforzado. Es que nadie le explicó la verdadera causa del problema. Hasta hoy.</p>
+    <!-- IMG 1: IMAGEN PRINCIPAL -->
+    <div class="img-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0641/6154/6438/files/adv1.webp?v=1777579214" alt="Mujer colombiana recuperando su movilidad" style="width:100%; display:block; object-fit:cover;">
+      <div class="img-caption">Ángela Martínez, 63 años, Medellín — recuperó su movilidad después de 4 años de dolor</div>
     </div>
 
-    <p>
-      Quizás ya dejó de subir escaleras sola. Quizás le pide ayuda a sus hijos para cosas que antes hacía sin pensar. Quizás lo que más le duele no es la rodilla — sino no poder arrodillarse junto a sus nietos.
+    <p class="p-lead">
+      Llevo 20 años siendo reumatólogo en Medellín. Y durante 17 de esos años, les fallé a mis pacientes. No porque no me importaran. Sino porque todos hacíamos lo mismo.
     </p>
 
-    <!-- IMAGEN 2 -->
-    <div class="img-placeholder" style="min-height:180px;">
-      <div class="img-placeholder-icon">🖼️</div>
-      <div class="img-placeholder-title">IMAGEN: ABUELA CON NIETO EN PARQUE</div>
-      <div class="img-placeholder-size">Tamaño: 780 × 440 px · Formato: JPG</div>
-      <div class="img-placeholder-prompt">
-        <strong>📌 Prompt para ChatGPT:</strong>
-        "A warm joyful photograph of a Colombian grandmother, approximately 63 years old, natural gray-streaked dark hair, colorful blouse, kneeling down on a green park lawn to embrace her young grandchild (4-5 years old). Both smiling naturally. Soft afternoon sunlight, slightly blurred park background. Authentic, real feel. 4K. No products visible."
+    <p class="p">
+      Ibuprofeno. Naproxeno. Inyecciones de corticoides. Reposo. Fisioterapia. Y ellos volvían. <strong>Siempre volvían.</strong> Con el mismo dolor o peor.
+    </p>
+
+    <p class="p">
+      Hasta que una paciente — doña Carmen, 67 años, de Envigado — me dijo algo que no pude olvidar esa noche:
+    </p>
+
+    <div class="pull">
+      <p>"Doctor, yo no vengo a quejarme. Vengo porque usted es lo último que me queda. Y necesito que encuentre la respuesta, porque yo ya no aguanto más."</p>
+      <div class="pull-author">— Doña Carmen, 67 años · Envigado, Antioquia</div>
+    </div>
+
+    <p class="p">
+      Esa noche me quedé despierto investigando. Y lo que encontré cambió todo lo que creía saber sobre el dolor articular. <strong>Y va a cambiar lo que usted cree también.</strong>
+    </p>
+
+    <!-- BLOQUE 1: EL ESPEJO -->
+    <h2 class="sec-title">¿Le suena familiar esta mañana?</h2>
+
+    <p class="p">
+      Son las 6 de la mañana. Usted abre los ojos y no se mueve todavía. Sabe que tiene que esperar. Que las rodillas, la espalda o la cadera necesitan "calentar" antes de poder levantarse.
+    </p>
+
+    <p class="p">
+      Ya lleva años con esa rigidez matutina. Ese dolor sordo que empieza antes de poner el pie en el suelo.
+    </p>
+
+    <p class="p">
+      Ha tomado pastillas. Se ha puesto inyecciones. Ha usado cremas. Ha descansado. Y el dolor <strong>siempre vuelve.</strong>
+    </p>
+
+    <div class="box-red">
+      <p>🚨 <strong>Si esto le pasa a usted, no es su culpa. Y no es que no se haya esforzado.</strong> Es que nadie le explicó la verdadera causa del problema. Hasta ahora.</p>
+    </div>
+
+    <!-- IMG 2: MUJER TOMANDO PASTILLA CON CARA DE DUDA -->
+    <div class="img-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0641/6154/6438/files/adv2.webp?v=1777579215" alt="Colombiana escéptica con pastillas" style="width:100%; display:block;">
+      <div class="img-caption">El 42% de los colombianos con dolor articular simplemente "se acostumbra" porque nada les funciona de verdad</div>
+    </div>
+
+    <p class="p">
+      Quizás ya dejó de subir escaleras sola. Quizás le pide ayuda a sus hijos para cosas que antes hacía sin pensar. Quizás lo que más duele no es la rodilla o la espalda — sino no poder estar presente para su familia como antes.
+    </p>
+
+    <p class="p">
+      <strong>Eso no es vejez inevitable. Es una trampa biológica que tiene nombre — y que por fin podemos interrumpir.</strong>
+    </p>
+
+    <!-- BLOQUE 2: POR QUÉ TODO FALLÓ -->
+    <h2 class="sec-title">La razón por la que todo lo que probó estaba condenado a fallar</h2>
+
+    <p class="p">
+      Cuando el médico le dice "es desgaste articular" o "es la edad" — le está diciendo la mitad de la historia. La mitad que justifica recetarle una pastilla y mandarlo a casa.
+    </p>
+
+    <p class="p">
+      La otra mitad — la que descubrí esa noche — es esta:
+    </p>
+
+    <div class="revelation">
+      <div class="rev-tag">🔬 La causa real que nadie explicó</div>
+      <div class="rev-title">
+        El dolor articular no es solo "desgaste".<br>
+        Es una <em>trampa inflamatoria que nunca se cierra</em>.
+      </div>
+      <div class="rev-body">
+        Dentro de su articulación existe un ciclo que se repite sin parar: el cartílago se deteriora, libera señales inflamatorias, esas señales activan enzimas que destruyen más cartílago... y vuelve a empezar. <strong>Sin que usted lo sienta. Sin que ninguna pastilla lo interrumpa.</strong>
       </div>
     </div>
 
-    <p>
-      Eso no es vejez inevitable. Es una trampa biológica que tiene nombre — y que por fin podemos interrumpir.
+    <p class="p">
+      Imagínese que dentro de su rodilla hay una <strong>hoguera pequeña, siempre encendida.</strong>
     </p>
 
-    <!-- ── BLOQUE 2: EL UMP ── -->
-    <h2 class="section-title">La verdad que la medicina convencional nunca le explicó</h2>
-
-    <p>
-      Cuando le dicen "es desgaste articular" o "es la edad", le están diciendo la mitad de la historia. La mitad que justifica recetarle una pastilla para el dolor y mandarlo a casa.
-    </p>
-    <p>
-      La otra mitad — la que descubrí esa noche que no pude dormir — es esta:
+    <p class="p">
+      El ibuprofeno lanza agua sobre esa hoguera. El dolor baja. Usted deja de tomarlo. La hoguera vuelve.
     </p>
 
-    <div class="revelation-box">
-      <div class="revelation-tag">🔬 Descubrimiento clave</div>
-      <div class="revelation-title">
-        El dolor articular no es un problema de huesos.<br>
-        Es una <em>trampa inflamatoria</em> que nunca se cierra.
-      </div>
-      <div class="revelation-body">
-        Dentro de su articulación existe un ciclo que se repite sin parar: el cartílago se deteriora, la membrana inflamatoria se activa, libera enzimas destructoras, esas enzimas destruyen más cartílago... y vuelve a empezar. <strong>Ninguna pastilla lo interrumpe.</strong>
-      </div>
+    <p class="p">
+      ¿Por qué? Porque el ibuprofeno <strong>no apaga el fuego. Solo enfría la superficie.</strong>
+    </p>
+
+    <div class="box-blue">
+      <p>💡 <strong>El ciclo inflamatorio silencioso:</strong> La membrana sinovial inflamada libera citocinas que activan enzimas destructoras del cartílago. Más destrucción genera más inflamación. Es un círculo que no para solo — y que ninguna pastilla convencional interrumpe.</p>
     </div>
 
-    <p>
-      Imagínese que dentro de su rodilla hay una <strong>hoguera pequeña</strong>. Siempre encendida. Nunca se apaga del todo.
-    </p>
-    <p>
-      El ibuprofeno joga agua en esa hoguera. El dolor baja. Usted para de tomarlo. La hoguera vuelve.
-    </p>
-    <p>
-      ¿Por qué? Porque el ibuprofeno <strong>no apaga el fuego</strong>. Solo enfría la superficie.
+    <p class="p">
+      Y hay algo más. El líquido que lubrica su articulación — el líquido sinovial — también se deteriora. Normalmente es espeso y viscoso, como aceite. En la artrosis se vuelve aguado. <strong>Es como cambiar el aceite del motor por agua.</strong> Las piezas rozan. Y eso duele.
     </p>
 
-    <div class="highlight-box">
-      <p>💡 <strong>El ciclo inflamatorio silencioso:</strong> Cuando el cartílago empieza a deteriorarse, la membrana sinovial libera unas proteínas llamadas citocinas que activan enzimas destructoras del cartílago. Más destrucción genera más inflamación. Más inflamación genera más destrucción. Un círculo que no para solo.</p>
+    <!-- IMG 3: INFOGRÁFICO CICLO INFLAMATÓRIO -->
+    <div class="img-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0641/6154/6438/files/adv3.webp?v=1777579214" alt="El ciclo inflamatorio silencioso explicado" style="width:100%; display:block;">
+      <div class="img-caption">El ciclo inflamatorio silencioso: por qué el dolor siempre vuelve después de cada pastilla</div>
     </div>
 
-    <p>
-      Y hay algo más que su médico probablemente no le contó: el líquido que lubrica su articulación — el líquido sinovial — también se deteriora.
-    </p>
-    <p>
-      Normalmente ese líquido es espeso, viscoso, como aceite. En la artrosis, se vuelve aguado. <strong>Es como cambiar el aceite del motor por agua.</strong> Las piezas empiezan a rozar. Y eso duele.
+    <p class="p">
+      Ahora mire por qué todo lo que probó antes estaba incompleto desde el principio:
     </p>
 
-    <!-- ── BLOQUE 3: POR QUÉ TODO FALLÓ ── -->
-    <h2 class="section-title">Por qué todo lo que probó antes estaba condenado a fallar</h2>
-
-    <p>
-      No fue falta de voluntad. No fue mala suerte. Fue que todos los tratamientos atacaban el síntoma — el dolor — sin tocar la causa: el ciclo inflamatorio.
-    </p>
-
-    <table class="compare-table">
+    <div class="compare-wrap">
+    <table class="compare">
       <thead>
         <tr>
           <th>Lo que probó</th>
-          <th>Por qué no funcionó de verdad</th>
+          <th>Por qué no resolvió el problema</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><strong>Ibuprofeno / Acetaminofén</strong></td>
-          <td class="no">Solo bloquea la señal del dolor. Al dejar de tomarlo, el ciclo continúa y el dolor vuelve exactamente igual.</td>
+          <td class="no">Solo bloquea la señal del dolor. El ciclo sigue activo. Cuando para de tomarlo, el dolor vuelve exactamente igual.</td>
         </tr>
         <tr>
           <td><strong>Inyecciones de corticoides</strong></td>
-          <td class="no">Reducen la inflamación por semanas — pero aceleran el deterioro del cartílago si se repiten. Solución que empeora el problema.</td>
+          <td class="no">Alivio temporal de semanas — pero con uso repetido aceleran el deterioro del cartílago. Solución que a largo plazo empeora el problema.</td>
         </tr>
         <tr>
           <td><strong>Cremas y geles</strong></td>
-          <td class="no">No penetran hasta la articulación profunda. Actúan en piel y músculo superficial. Para artrosis de rodilla o cadera, el efecto es mínimo.</td>
+          <td class="no">No penetran hasta la articulación profunda. Actúan en tejidos superficiales. Para rodilla o cadera, el efecto es mínimo.</td>
         </tr>
         <tr>
           <td><strong>Reposo total</strong></td>
-          <td class="no">El cartílago no tiene vasos sanguíneos — se nutre solo con el movimiento. Reposo absoluto lo deteriora más rápido, no menos.</td>
+          <td class="no">El cartílago no tiene vasos sanguíneos — se nutre solo con el movimiento. El reposo absoluto acelera su deterioro.</td>
         </tr>
         <tr>
-          <td><strong>Colágeno hidrolizado en polvo</strong></td>
-          <td class="no">El proceso de hidrólisis destruye la estructura activa de la proteína. Llega al cuerpo como aminoácidos genéricos — no como proteína articular funcional.</td>
+          <td><strong>Colágeno en polvo genérico</strong></td>
+          <td class="no">El proceso de hidrólisis destruye la estructura activa de la proteína. Llega al cuerpo como aminoácidos genéricos — no como la proteína articular que el cuerpo necesita.</td>
         </tr>
       </tbody>
     </table>
-
-    <p>
-      Cuando le expliqué esto a doña Carmen, ella me miró y dijo: <em>"Entonces todos estos años no fue que yo no me estaba esforzando. Fue que nadie me dio la herramienta correcta."</em>
-    </p>
-
-    <p>
-      Exactamente.
-    </p>
-
-    <!-- ── BLOQUE 4: LA HISTORIA DE ÁNGELA ── -->
-    <h2 class="section-title">"Llevaba 4 años sin poder arrodillarme"</h2>
-
-    <!-- IMAGEN 3 -->
-    <div class="img-placeholder" style="min-height:180px;">
-      <div class="img-placeholder-icon">🖼️</div>
-      <div class="img-placeholder-title">IMAGEN: RETRATO DE ÁNGELA MARTÍNEZ</div>
-      <div class="img-placeholder-size">Tamaño: 400 × 400 px · Formato: JPG (circular en pantalla)</div>
-      <div class="img-placeholder-prompt">
-        <strong>📌 Prompt para ChatGPT:</strong>
-        "Natural candid portrait of a Colombian woman, approximately 63 years old, warm brown skin, natural gray-streaked dark hair worn loose, simple light blue blouse. She is smiling warmly, looking slightly off-camera. Soft natural window light, blurred home background with plants. Authentic non-commercial feel, like a real person's photo. 4K."
-      </div>
     </div>
 
-    <p>
-      Ángela Martínez tiene 63 años y vive en Medellín con su esposo y dos nietos que cuida mientras sus hijos trabajan.
-    </p>
-    <p>
-      O los cuidaba. Hasta que las rodillas le dijeron que no.
+    <p class="p">
+      Cuando le expliqué todo esto a doña Carmen, ella me miró y dijo: <em>"Entonces todos estos años no fue que yo no me esforzaba. Fue que nadie me dio la herramienta correcta."</em>
     </p>
 
-    <div class="pull-quote">
-      <p>"El primer año pensé que era algo pasajero. El segundo año empecé con las pastillas. El tercero me pusieron inyecciones. El cuarto año ya no podía ni agacharme para recoger algo del piso. Eso me partió el alma."</p>
-      <div class="pull-quote-author">— Ángela Martínez, 63 años · Medellín, Antioquia</div>
-    </div>
-
-    <p>
-      Ángela llegó a mi consultorio después de pasar por tres médicos diferentes. Ibuprofeno, naproxeno, dos rondas de inyecciones de corticoides. Nada la había curado de verdad — solo la calmaba temporalmente.
-    </p>
-    <p>
-      Cuando le expliqué el ciclo inflamatorio, cuando le mostré por qué todo lo anterior había fallado, sus ojos se llenaron de lágrimas. No de tristeza — de alivio. <strong>Por fin alguien le explicaba lo que le estaba pasando.</strong>
+    <p class="p">
+      <strong>Exactamente.</strong>
     </p>
 
-    <!-- ── BLOQUE 5: LA REVELACIÓN DEL COLÁGENO ── -->
-    <h2 class="section-title">La proteína intacta que los laboratorios llevan años destruyendo</h2>
+    <!-- BLOQUE 3: LA REVELACIÓN DEL COLÁGENO -->
+    <h2 class="sec-title">La proteína que su cuerpo necesita — y que los laboratorios llevan años destruyendo</h2>
 
-    <p>
-      El cuerpo de Ángela — el suyo también — sabe exactamente cómo reparar el cartílago articular. Tiene la proteína precisa para hacerlo.
+    <p class="p">
+      El cuerpo de usted — como el de todos — sabe exactamente cómo reparar el cartílago articular. Tiene la proteína precisa para hacerlo.
     </p>
-    <p>
-      Se llama <strong>Colágeno Tipo II</strong>. Es la proteína estructural principal del cartílago. Sin ella, la articulación no puede regenerarse.
+
+    <p class="p">
+      Se llama <strong>Colágeno Tipo II.</strong> Es la proteína estructural principal del cartílago. Sin ella, la articulación no puede regenerarse.
     </p>
-    <p>
+
+    <p class="p">
       El problema es lo que los laboratorios hacen con ella.
     </p>
 
-    <div class="revelation-box">
-      <div class="revelation-tag">⚗️ El secreto que cambia todo</div>
-      <div class="revelation-title">
-        El colágeno normal llega a su cuerpo <em>muerto</em>.<br>
+    <div class="revelation">
+      <div class="rev-tag">⚗️ El secreto que lo cambia todo</div>
+      <div class="rev-title">
+        El colágeno normal llega a su cuerpo <em>destruido</em>.<br>
         El Colágeno Tipo II No Desnaturado llega <em>vivo e intacto</em>.
       </div>
-      <div class="revelation-body">
-        Cuando los laboratorios procesan el colágeno para hacer polvos y cápsulas genéricas, lo calientan y lo hidrolizan — es decir, lo rompen en pedazos. Esos pedazos llegan a su cuerpo como proteína genérica. No como la proteína específica que la articulación reconoce y puede usar.
+      <div class="rev-body">
+        Cuando los laboratorios procesan el colágeno para hacer polvos y cápsulas genéricas, lo calientan y lo hidrolizan — lo rompen en pedazos. Esos pedazos llegan al cuerpo como proteína genérica, no como la proteína específica que la articulación reconoce y puede usar directamente.
         <br><br>
         El Colágeno Tipo II No Desnaturado llega intacto. Y eso cambia absolutamente todo.
       </div>
     </div>
 
-    <!-- IMAGEN 4 -->
-    <div class="img-placeholder" style="min-height:200px;">
-      <div class="img-placeholder-icon">🖼️</div>
-      <div class="img-placeholder-title">IMAGEN: COLÁGENO INTACTO VS DESTRUIDO (infográfico)</div>
-      <div class="img-placeholder-size">Tamaño: 780 × 440 px · Formato: JPG/PNG</div>
-      <div class="img-placeholder-prompt">
-        <strong>📌 Prompt para ChatGPT (adjuntar foto del frasco):</strong>
-        "Split composition infographic. Left side: supplement bottle CALCITRIN GOLD on white background. Right side: two illustrations: top shows an intact protein chain with label 'Colágeno Tipo II No Desnaturado — INTACTO ✓ — Llega vivo a la articulación'; bottom shows a broken chain with label 'Colágeno hidrolizado ✗ — Destruido antes de actuar'. Dark blue (#1F4E79) and gold (#C55A11) color scheme. Clean medical-adjacent style. All text in Spanish. 4K."
-      </div>
+    <!-- IMG 4: COLÁGENO INTACTO VS DESTRUIDO -->
+    <div class="img-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0641/6154/6438/files/adv4.webp?v=1777579214" alt="Colágeno Tipo II intacto vs destruido" style="width:100%; display:block;">
+      <div class="img-caption">Izquierda: colágeno hidrolizado genérico — llega destruido. Derecha: Colágeno Tipo II No Desnaturado — llega intacto y activo.</div>
     </div>
 
-    <p>
-      Piénselo así: imagine que necesita una llave específica para abrir una cerradura. Si alguien muele esa llave y se la entrega en polvo — sigue siendo el mismo metal, pero ya no sirve para abrir nada.
+    <p class="p">
+      Piénselo así: imagine que necesita una llave específica para abrir una cerradura. Si alguien muele esa llave y se la entrega en polvo — sigue siendo el mismo metal, pero ya no abre nada.
     </p>
-    <p>
+
+    <p class="p">
       Eso es lo que el colágeno hidrolizado hace en su articulación. Metal. Pero sin forma. Sin función.
     </p>
-    <p>
-      El Colágeno Tipo II No Desnaturado es la llave completa. Y la articulación la reconoce. La usa. Y empieza a trabajar.
+
+    <p class="p">
+      <strong>El Colágeno Tipo II No Desnaturado es la llave completa. La articulación la reconoce. La usa. Y empieza a trabajar.</strong>
     </p>
 
-    <!-- ── BLOQUE 6: EL UMS — LOS 3 PASOS ── -->
-    <h2 class="section-title">El protocolo de 3 pasos que interrumpe el ciclo</h2>
+    <!-- BLOQUE 4: EL PRODUCTO -->
+    <h2 class="sec-title">El suplemento que interrumpe el ciclo en 3 pasos</h2>
 
-    <p>
-      Calcitrin Gold no es una pastilla para el dolor. No es un calmante. Es lo primero que encontré en 20 años de carrera que actúa donde el problema realmente existe.
+    <!-- IMG 5: FRASCO CALCITRIN GOLD -->
+    <div class="img-wrap" style="background:white; padding:10px;">
+      <img src="https://cdn.shopify.com/s/files/1/0641/6154/6438/files/img1.webp?v=1777359725" alt="Calcitrin Gold — suplemento articular importado de EE.UU." style="max-width:260px; margin:0 auto; display:block;">
+      <div class="img-caption">Calcitrin Gold — importado de EE.UU. — 60 comprimidos — no se vende en farmacias de Colombia</div>
+    </div>
+
+    <div class="box-green">
+      <p>🇺🇸 <strong>Antes de llegar a Colombia, Calcitrin Gold fue viral en Estados Unidos</strong> — uno de los suplementos articulares más vendidos allá. Ahora está disponible aquí, importado directamente, con los mismos estándares de calidad americanos. <strong>No lo encontrará en ninguna farmacia — solo en la tienda oficial.</strong></p>
+    </div>
+
+    <p class="p">
+      Calcitrin Gold no es un calmante. No es una pastilla para el dolor. Es lo primero que encontré en 20 años de carrera que actúa donde el problema realmente existe.
     </p>
 
     <div class="steps">
       <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-content">
-          <div class="step-title">Cierra la llave del gas — interrumpe el ciclo inflamatorio</div>
-          <p class="step-text">El Calcio Citrato Malato combinado con la Vitamina D3 y K2 actúa directamente sobre los mediadores inflamatorios de la membrana sinovial. No bloquea la señal del dolor como el ibuprofeno — interrumpe la señal que activa las enzimas destructoras del cartílago. Las pastillas apagan las llamas. Calcitrin Gold cierra la llave del gas.</p>
+        <div class="step-n">1</div>
+        <div>
+          <div class="step-title">Apaga el fuego — interrumpe el ciclo inflamatorio</div>
+          <p class="step-body">El Calcio Citrato Malato con Vitamina D3 y K2 actúa sobre la membrana sinovial, interrumpiendo la señal que activa las enzimas destructoras. No bloquea el dolor temporalmente — cierra la llave del gas.</p>
         </div>
       </div>
       <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-content">
-          <div class="step-title">Entrega los materiales de reconstrucción — nutre el cartílago</div>
-          <p class="step-text">El Colágeno Tipo II No Desnaturado llega intacto a la articulación — no como polvo genérico sino como la proteína exacta que los condrocitos (las células del cartílago) reconocen y usan para reconstruir. El Magnesio potencia este proceso, participando en más de 300 reacciones metabólicas que incluyen la síntesis de proteínas estructurales.</p>
+        <div class="step-n">2</div>
+        <div>
+          <div class="step-title">Reconstruye — nutre el cartílago con la proteína correcta</div>
+          <p class="step-body">El Colágeno Tipo II No Desnaturado llega intacto al cartílago. Las células articulares lo reconocen como materia prima y lo usan para reconstruir. El Magnesio y el Fósforo potencian este proceso fortaleciendo la estructura ósea.</p>
         </div>
       </div>
       <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-content">
-          <div class="step-title">Vuelve a lubricar la bisagra — restaura el líquido sinovial</div>
-          <p class="step-text">La Vitamina K2 (Menaquinona-7) y el Calcio trabajan en conjunto para mejorar la viscosidad del líquido sinovial — devolviendo la consistencia que lo hace lubricante en lugar de aguado. Sus articulaciones vuelven a deslizarse en lugar de rozar. El resultado no es solo menos dolor: es movimiento fluido.</p>
+        <div class="step-n">3</div>
+        <div>
+          <div class="step-title">Lubrica — restaura el líquido sinovial</div>
+          <p class="step-body">La Vitamina K2 y el Calcio restauran la viscosidad del líquido sinovial. Sus articulaciones vuelven a deslizarse en lugar de rozar. El resultado no es solo menos dolor — es movimiento fluido.</p>
         </div>
       </div>
     </div>
 
-    <!-- IMAGEN 5 - ingredientes -->
-    <div class="img-placeholder" style="min-height:200px;">
-      <div class="img-placeholder-icon">🖼️</div>
-      <div class="img-placeholder-title">IMAGEN: FRASCO + INGREDIENTES FLOTANDO</div>
-      <div class="img-placeholder-size">Tamaño: 780 × 500 px · Formato: JPG/PNG</div>
-      <div class="img-placeholder-prompt">
-        <strong>📌 Prompt para ChatGPT (adjuntar foto del frasco):</strong>
-        "Professional product photography of supplement bottle CALCITRIN GOLD centered on clean white background. Around it, floating elegantly: a raw chicken bone/joint (Colágeno Tipo II), a calcium crystal (Calcio CCM), a silver mineral fragment (Magnesio), a golden sun ray (Vitamina D3), a green leaf (Vitamina K2). Each with a dark blue Spanish label beneath: 'Colágeno Tipo II', 'Calcio CCM', 'Magnesio', 'Vitamina D3', 'Vitamina K2'. Soft studio lighting. Minimalist premium feel. 4K."
+    <!-- IMG 6: INGREDIENTES FLOTANDO -->
+    <div class="img-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0641/6154/6438/files/adv6.webp?v=1777579214" alt="Ingredientes activos Calcitrin Gold" style="width:100%; display:block;">
+      <div class="img-caption">Los 5 ingredientes activos que actúan juntos sobre el ciclo inflamatorio, el cartílago y el líquido sinovial</div>
+    </div>
+
+    <div class="ingr-grid">
+      <div class="ingr-card">
+        <div class="ingr-icon">🦴</div>
+        <div class="ingr-name">Colágeno Tipo II</div>
+        <div class="ingr-desc">No desnaturado — llega intacto a la articulación</div>
+      </div>
+      <div class="ingr-card">
+        <div class="ingr-icon">⚡</div>
+        <div class="ingr-name">Calcio CCM</div>
+        <div class="ingr-desc">Citrato Malato — absorción superior sin dañar el estómago</div>
+      </div>
+      <div class="ingr-card">
+        <div class="ingr-icon">💪</div>
+        <div class="ingr-name">Magnesio</div>
+        <div class="ingr-desc">Activa más de 300 reacciones de reparación</div>
+      </div>
+      <div class="ingr-card">
+        <div class="ingr-icon">☀️</div>
+        <div class="ingr-name">Vitamina D3</div>
+        <div class="ingr-desc">Fija el calcio y reduce la inflamación</div>
+      </div>
+      <div class="ingr-card">
+        <div class="ingr-icon">🌿</div>
+        <div class="ingr-name">Vitamina K2</div>
+        <div class="ingr-desc">Dirige el calcio al hueso — no a los vasos</div>
+      </div>
+      <div class="ingr-card">
+        <div class="ingr-icon">🔬</div>
+        <div class="ingr-name">Fósforo</div>
+        <div class="ingr-desc">Refuerza la estructura ósea desde adentro</div>
       </div>
     </div>
 
-    <!-- Ingredientes grid -->
-    <div class="ingredients-grid">
-      <div class="ingredient-card">
-        <div class="ingredient-icon">🦴</div>
-        <div class="ingredient-name">Colágeno Tipo II</div>
-        <div class="ingredient-benefit">No desnaturado — llega intacto a la articulación</div>
-      </div>
-      <div class="ingredient-card">
-        <div class="ingredient-icon">⚡</div>
-        <div class="ingredient-name">Calcio CCM</div>
-        <div class="ingredient-benefit">Citrato Malato — absorción superior sin dañar el estómago</div>
-      </div>
-      <div class="ingredient-card">
-        <div class="ingredient-icon">💪</div>
-        <div class="ingredient-name">Magnesio</div>
-        <div class="ingredient-benefit">Activa más de 300 reacciones de reparación en el cuerpo</div>
-      </div>
-      <div class="ingredient-card">
-        <div class="ingredient-icon">☀️</div>
-        <div class="ingredient-name">Vitamina D3</div>
-        <div class="ingredient-benefit">Fija el calcio y reduce la respuesta inflamatoria</div>
-      </div>
-      <div class="ingredient-card">
-        <div class="ingredient-icon">🌿</div>
-        <div class="ingredient-name">Vitamina K2</div>
-        <div class="ingredient-benefit">Dirige el calcio al hueso — no a los vasos sanguíneos</div>
-      </div>
+    <!-- BLOQUE 5: LA HISTORIA DE ÁNGELA -->
+    <h2 class="sec-title">Lo que le pasó a Ángela semana a semana</h2>
+
+    <!-- IMG 7: RETRATO ÁNGELA -->
+    <div class="img-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0641/6154/6438/files/adv7.webp?v=1777579214" alt="Ángela Martínez, Medellín" style="width:100%; display:block; object-fit:cover;">
+      <div class="img-caption">Ángela Martínez, 63 años, Medellín — "No pedía un milagro. Solo quería volver a ser la abuela que mis nietos conocen."</div>
     </div>
 
-    <!-- ── BLOQUE 7: LA RECUPERACIÓN DE ÁNGELA ── -->
-    <h2 class="section-title">Lo que pasó con Ángela semana a semana</h2>
+    <p class="p">
+      Ángela tiene 63 años y vive en Medellín con su esposo. Cuidaba a sus nietos mientras sus hijos trabajaban. O los cuidaba — hasta que las rodillas le dijeron que no.
+    </p>
 
-    <p>
-      Le indiqué a Ángela iniciar Calcitrin Gold. Le pedí que me contara exactamente lo que iba sintiendo. Esto fue lo que me reportó:
+    <div class="pull">
+      <p>"El primer año pensé que era algo pasajero. El segundo año empecé con las pastillas. El tercero me pusieron inyecciones. Al cuarto año ya no podía agacharme para recoger algo del piso. Eso me partió el alma."</p>
+      <div class="pull-author">— Ángela Martínez, 63 años · Medellín, Antioquia</div>
+    </div>
+
+    <p class="p">
+      Cuando le expliqué el ciclo inflamatorio, cuando le mostré por qué todo lo anterior había fallado, sus ojos se llenaron de lágrimas. No de tristeza. De alivio. <strong>Por fin alguien le explicaba lo que le estaba pasando.</strong>
+    </p>
+
+    <p class="p">
+      Le indiqué Calcitrin Gold. Esto fue lo que me reportó:
     </p>
 
     <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-week">SEM<br>1–2</div>
-        <div class="timeline-body">
-          <div class="timeline-title">Primeros cambios sutiles</div>
-          <p class="timeline-text">"Empecé a notar que me levantaba un poco más rápido por las mañanas. Todavía había rigidez pero duraba menos — como 15 minutos en lugar de 30."</p>
+      <div class="tl">
+        <div class="tl-wk">SEM<br>1–2</div>
+        <div class="tl-body">
+          <div class="tl-title">Los primeros cambios</div>
+          <p class="tl-txt">"Me levantaba un poco más rápido por las mañanas. La rigidez duró menos — unos 10 minutos en lugar de 30."</p>
         </div>
       </div>
-      <div class="timeline-item">
-        <div class="timeline-week">SEM<br>3</div>
-        <div class="timeline-body">
-          <div class="timeline-title">El primer gran cambio</div>
-          <p class="timeline-text">"Me levanté de la cama sin contar hasta diez. Fue la primera vez en años. Lloré. No de dolor — de alivio."</p>
+      <div class="tl">
+        <div class="tl-wk">SEM<br>3</div>
+        <div class="tl-body">
+          <div class="tl-title">El primer gran momento</div>
+          <p class="tl-txt">"Me levanté de la cama sin contarme hasta diez. Fue la primera vez en años. Lloré. No de dolor — de alivio."</p>
         </div>
       </div>
-      <div class="timeline-item">
-        <div class="timeline-week">SEM<br>5</div>
-        <div class="timeline-body">
-          <div class="timeline-title">Recuperando la independencia</div>
-          <p class="timeline-text">"Bajé las escaleras del apartamento sin agarrarme del pasamanos. Nadie lo vio pero yo sí lo supe. Me quedé parada ahí un momento, sin poder creerlo."</p>
+      <div class="tl">
+        <div class="tl-wk">SEM<br>5</div>
+        <div class="tl-body">
+          <div class="tl-title">Recuperando la independencia</div>
+          <p class="tl-txt">"Bajé las escaleras del apartamento sin agarrarme del pasamanos. Me quedé parada un momento. Sin poder creerlo."</p>
         </div>
       </div>
-      <div class="timeline-item">
-        <div class="timeline-week">SEM<br>8</div>
-        <div class="timeline-body">
-          <div class="timeline-title">El momento que lo cambió todo</div>
-          <p class="timeline-text">"Fui al parque con mis nietos. Y esta vez no me senté en el banco a verlos. Corrí con ellos. Me arrodillé en el pasto. Jugué. Eso era lo que quería recuperar — no solo caminar sin dolor. Quería volver a ser su abuela."</p>
+      <div class="tl">
+        <div class="tl-wk">SEM<br>8</div>
+        <div class="tl-body">
+          <div class="tl-title">El momento que lo cambió todo</div>
+          <p class="tl-txt">"Fui al parque con mis nietos y esta vez no me senté en el banco a verlos. Me arrodillé en el pasto. Jugué con ellos. Corrí. Eso era lo que quería recuperar — no solo caminar sin dolor. Quería volver a ser su abuela."</p>
         </div>
       </div>
     </div>
 
-    <p>
-      Ángela no es un caso excepcional. Es lo que sucede cuando por fin tratamos el problema real — no el síntoma.
-    </p>
-
-    <!-- ── BLOQUE 8: TESTIMONIOS ── -->
-    <h2 class="section-title">Lo que dicen otros colombianos</h2>
-
-    <div class="testimonials">
-
-      <div class="testimonial">
-        <div class="testi-stars">
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </div>
-        <div class="testi-text">"Llevaba 4 años con el dolor de rodilla. Probé de todo — pastillas, cremas, inyecciones. Nada me funcionaba de verdad. Con Calcitrin Gold en 3 semanas ya notaba menos rigidez por las mañanas. Hoy puedo jugar con mis nietos en el parque sin tener que sentarme a los 5 minutos. No lo puedo creer."</div>
-        <div class="testi-author">
-          <div class="testi-avatar">
-            <!-- REEMPLAZAR: foto Ángela generada por IA (ver prompt IMG 8A en doc de página de producto) -->
-            AM
-          </div>
-          <div>
-            <div class="testi-name">Ángela Martínez · Medellín, Antioquia</div>
-            <div class="testi-verified">✓ Compra verificada</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="testimonial">
-        <div class="testi-stars">
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </div>
-        <div class="testi-text">"Yo era muy escéptica porque ya había botado plata en otras cosas. Pero como pagan al recibir dije '¿qué pierdo?'. Me llegó rápido, lo empecé a tomar y en un mes ya podía subir las escaleras de mi casa sin agarrarme del pasamanos. Eso para mí lo fue todo."</div>
-        <div class="testi-author">
-          <div class="testi-avatar">RF</div>
-          <div>
-            <div class="testi-name">Rosa Forero · Barranquilla, Atlántico</div>
-            <div class="testi-verified">✓ Compra verificada</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="testimonial">
-        <div class="testi-stars">
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </div>
-        <div class="testi-text">"Me operaron de la rodilla hace 3 años y el dolor nunca desapareció del todo. El médico me dijo que era normal. Empecé Calcitrin Gold y en 6 semanas fue la primera vez en años que dormí una noche entera sin despertarme por el dolor. Recomendado 100%."</div>
-        <div class="testi-author">
-          <div class="testi-avatar">CR</div>
-          <div>
-            <div class="testi-name">Carlos Rincón · Bogotá, Cundinamarca</div>
-            <div class="testi-verified">✓ Compra verificada</div>
-          </div>
-          <div class="testi-badge">Cirugía previa</div>
-        </div>
-      </div>
-
-      <div class="testimonial">
-        <div class="testi-stars">
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </div>
-        <div class="testi-text">"Mi mamá tiene 71 años y llevaba años quejándose del dolor de cadera. Le pedí Calcitrin Gold y al principio ella decía que no iba a funcionar como nada lo había hecho. A las 5 semanas me llamó llorando para decirme que se había vestido sola sin ayuda por primera vez en meses."</div>
-        <div class="testi-author">
-          <div class="testi-avatar">LP</div>
-          <div>
-            <div class="testi-name">Lorena Pedraza · Cali, Valle del Cauca</div>
-            <div class="testi-verified">✓ Compra verificada · Compró para familiar</div>
-          </div>
-        </div>
-      </div>
-
+    <!-- IMG 8: ABUELA CON NETO PARQUE (after) -->
+    <div class="img-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0641/6154/6438/files/adv8.webp?v=1777579215" alt="Ángela con sus nietos en el parque" style="width:100%; display:block; object-fit:cover;">
+      <div class="img-caption">"Eso era lo que quería recuperar. No solo caminar sin dolor. Quería volver a ser su abuela." — Ángela, semana 8</div>
     </div>
 
-    <!-- ── BLOQUE 9: OFERTA FINAL ── -->
-    <h2 class="section-title">Un mensaje final del Dr. Vargas</h2>
+    <!-- BLOQUE 6: CÓMO TOMAR -->
+    <h2 class="sec-title">¿Cómo se toma?</h2>
 
-    <p>
-      Cada día que el ciclo inflamatorio continúa activo dentro de su articulación, se pierde un poco más de cartílago. El cartílago no se regenera indefinidamente — tiene un límite.
-    </p>
-    <p>
-      No le estoy pidiendo que confíe ciegamente. Le estoy pidiendo que pruebe. <strong>Sin riesgo.</strong>
-    </p>
-    <p>
-      Calcitrin Gold llega a su puerta antes de que usted pague un solo peso. Usted lo recibe, lo revisa, lo empieza a tomar. Solo paga cuando el producto está en sus manos.
-    </p>
+    <p class="p">Simple. Sin horarios complicados ni dietas especiales:</p>
 
-    <div class="success-box">
-      <p>✅ <strong>Lo que usted tiene que creer para pedir hoy:</strong> Solo que vale la pena intentarlo. El riesgo es cero — paga al recibir. Y si el ciclo inflamatorio es realmente la causa de su dolor, esto es lo primero que tiene sentido en años.</p>
+    <div class="how-to">
+      <div class="how-step">
+        <div class="how-n">1</div>
+        <p class="how-txt"><strong>2 comprimidos al día</strong>, preferiblemente con el desayuno por la mañana.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-n">2</div>
+        <p class="how-txt"><strong>Con un vaso de agua.</strong> Nada más. Sin restricciones.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-n">3</div>
+        <p class="how-txt"><strong>Todos los días</strong> para mejores resultados. Un frasco dura exactamente 30 días.</p>
+      </div>
     </div>
 
-    <!-- PRODUCT BOX -->
-    <div class="product-box" id="ofertaFinal">
-      <div class="product-box-header">
-        <div class="product-box-header-title">🏥 Tienda Oficial · Precio especial por este artículo</div>
+    <!-- BLOQUE 7: TESTIMONIOS -->
+    <h2 class="sec-title">Lo que dicen otros colombianos</h2>
+
+    <div class="testi">
+      <div class="testi-stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div class="testi-txt">"Llevaba 4 años con dolor en las rodillas. Probé de todo. Con Calcitrin Gold en 3 semanas ya notaba la diferencia. Hoy juego con mis nietos en el parque. No lo puedo creer."</div>
+      <div class="testi-author">
+        <div class="testi-av"><img src="https://cdn.shopify.com/s/files/1/0641/6154/6438/files/adv7.webp?v=1777579214" alt="AM"></div>
+        <div>
+          <div class="testi-name">Ángela Martínez · Medellín, Antioquia</div>
+          <div class="testi-check">✓ Compra verificada</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi">
+      <div class="testi-stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div class="testi-txt">"Era muy escéptica porque ya había botado plata en otras cosas. Como pagan al recibir dije '¿qué pierdo?'. En un mes ya podía subir las escaleras de mi casa sin agarrarme del pasamanos. Eso para mí lo fue todo."</div>
+      <div class="testi-author">
+        <div class="testi-av">RF</div>
+        <div>
+          <div class="testi-name">Rosa Forero · Barranquilla, Atlántico</div>
+          <div class="testi-check">✓ Compra verificada</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi">
+      <div class="testi-stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div class="testi-txt">"Tenía el nervio ciático desde hace años y el médico me decía que era normal. Con Calcitrin Gold en 6 semanas fue la primera vez que dormí una noche completa sin despertarme por el dolor. Recomendado 100%."</div>
+      <div class="testi-author">
+        <div class="testi-av">CR</div>
+        <div>
+          <div class="testi-name">Carlos Rincón · Bogotá, Cundinamarca</div>
+          <div class="testi-check">✓ Compra verificada</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi">
+      <div class="testi-stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div class="testi-txt">"Mi mamá tiene 71 años y llevaba años con dolor de cadera. Le pedí Calcitrin Gold y a las 5 semanas me llamó llorando para decirme que se había vestido sola sin ayuda por primera vez en meses."</div>
+      <div class="testi-author">
+        <div class="testi-av">LP</div>
+        <div>
+          <div class="testi-name">Lorena Pedraza · Cali, Valle del Cauca</div>
+          <div class="testi-check">✓ Compra verificada · Compró para su mamá</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 8: URGENCIA + COPIAS -->
+    <div class="urgency">
+      <p>🔥 <strong>Calcitrin Gold está volando en Colombia.</strong> Se agota con frecuencia porque la demanda es muy alta. Si todavía está disponible en la tienda oficial, <strong>pídelo ahora antes que se acabe.</strong></p>
+    </div>
+
+    <div class="box-red">
+      <p>⚠️ <strong>Cuidado: están vendiendo copias.</strong> Calcitrin Gold solo se vende en la tienda oficial. Si lo ve ofrecido en otras páginas o vendedores no autorizados, puede ser una réplica sin la fórmula original. <strong>El original tiene el sello ORIGINAL USA en la tapa.</strong></p>
+    </div>
+
+    <!-- BLOQUE 9: OFERTA FINAL -->
+    <div class="product-box" id="oferta">
+      <div class="product-box-head">
+        <div class="product-box-head-txt">🏪 Tienda Oficial Certificada · Precio exclusivo</div>
         <div class="product-box-badge">37% OFF</div>
       </div>
       <div class="product-box-body">
 
-        <!-- IMAGEN PRODUCTO -->
-        <div class="img-placeholder" style="min-height:160px; margin-bottom: 16px;">
-          <div class="img-placeholder-icon">📦</div>
-          <div class="img-placeholder-title">FOTO PRINCIPAL DEL FRASCO (fondo blanco)</div>
-          <div class="img-placeholder-size">Tamaño: 600 × 600 px · Formato: PNG fondo blanco</div>
-          <div class="img-placeholder-prompt">
-            <strong>📌 Prompt (adjuntar foto del frasco):</strong>
-            "Product photography of supplement bottle CALCITRIN GOLD centered on pure white background. Soft drop shadows. Small white oval tablets scattered at the base. Professional commercial photography, ultra sharp, 4K. No text overlays."
-          </div>
-        </div>
+        <img
+          src="https://cdn.shopify.com/s/files/1/0641/6154/6438/files/img1.webp?v=1777359725"
+          alt="Calcitrin Gold 60 comprimidos"
+          class="product-img"
+        >
 
-        <div class="product-box-name">Calcitrin Gold — 60 Comprimidos</div>
-        <div class="product-box-tagline">Colágeno Tipo II No Desnaturado · Calcio CCM · Magnesio · Vitamina D3 · K2</div>
+        <div class="product-name">Calcitrin Gold</div>
+        <div class="product-tag">60 comprimidos · Importado de EE.UU. · No se vende en farmacias · Suministro para 30 días</div>
 
         <div class="price-row">
-          <span class="price-original">$189.900</span>
-          <span class="price-current">$119.900</span>
-          <span class="price-discount">AHORRA $70.000</span>
+          <span class="price-old">$159.900</span>
+          <span class="price-new">$99.900</span>
+          <span class="price-off">AHORRA $60.000</span>
         </div>
-        <div class="price-sub">💊 Suministro para 30 días · 2 comprimidos al día</div>
+        <div class="price-sub">💊 2 comprimidos al día con el desayuno · Envío gratis a toda Colombia</div>
 
-        <!-- TIMER -->
-        <div class="timer-box">
-          <div class="timer-label">⏱️ Precio especial disponible por:</div>
-          <div class="timer-display" id="timerDisplay">14:59</div>
+        <div class="timer">
+          <div class="timer-lbl">⏱️ Precio especial disponible por:</div>
+          <div class="timer-num" id="timer">14:59</div>
         </div>
 
-        <a href="TU_ENLACE_TIENDA_AQUI" class="cta-btn">
-          <strong>PEDIR AHORA — Pago al recibir →</strong>
-          <span>Envío gratis · Paga solo cuando llegue a su puerta</span>
+        <div class="official-note">
+          <p>🔒 Al hacer clic, irá directamente a la <strong>Tienda Oficial de Calcitrin Gold</strong> — la única tienda certificada para la venta en Colombia</p>
+        </div>
+
+        <a href="https://68c981-6f.myshopify.com/products/calcitrin-gold-60-comprimidos-dolor-articular" class="cta-main">
+          QUIERO ACABAR CON EL DOLOR — IR A LA TIENDA OFICIAL →
+          <span>Paga solo cuando el producto llegue a tu puerta · Sin riesgo · Envío gratis</span>
+        </a>
+
+        <a href="https://68c981-6f.myshopify.com/products/calcitrin-gold-60-comprimidos-dolor-articular" class="cta-secondary">
+          Ver precio especial en la tienda oficial →
         </a>
 
         <div class="trust-row">
-          <div class="trust-item">
-            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            Envío gratis
-          </div>
-          <div class="trust-item">
-            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            Paga al recibir
-          </div>
-          <div class="trust-item">
-            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            Producto original
-          </div>
-          <div class="trust-item">
-            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            +2.500 clientes
+          <div class="trust-item">📦 Envío gratis</div>
+          <div class="trust-item">💳 Paga al recibir</div>
+          <div class="trust-item">🇺🇸 Importado EE.UU.</div>
+          <div class="trust-item">✅ Natural</div>
+          <div class="trust-item">⭐ +2.500 clientes</div>
+          <div class="trust-item">🔒 Tienda certificada</div>
+        </div>
+
+        <div class="transport">
+          <div class="transport-label">Tu pedido llega seguro con:</div>
+          <div class="transport-row">
+            <span class="transport-item">Coordinadora</span>
+            <span class="transport-item" style="color:#e60000;">Envía</span>
+            <span class="transport-item" style="color:#003399;">Inter Rapidísimo</span>
+            <span class="transport-item" style="color:#e07b00;">TCC</span>
           </div>
         </div>
+
+        <p style="font-size:12px; color:#777; text-align:center; margin-top:12px;">
+          Por leer este artículo, el precio especial de <strong>$99.900</strong> está disponible en la tienda oficial. Solo paga cuando el producto llega a su puerta.
+        </p>
 
       </div>
     </div>
 
-    <!-- FINAL CTA -->
-    <div class="cta-wrap">
-      <a href="TU_ENLACE_TIENDA_AQUI" class="cta-btn">
-        <strong>Visitar la Tienda Oficial con 37% de Descuento →</strong>
-        <span>Envío gratis a todo Colombia · Paga solo cuando llegue</span>
-      </a>
-      <p class="cta-sub">
-        Por leer este artículo, el precio especial de <strong>$119.900</strong> está disponible en la tienda oficial. Pague al recibir — sin riesgo.
-      </p>
+    <div class="disclaimer">
+      Este es un publirreportaje patrocinado. Los testimonios reflejan experiencias individuales y los resultados pueden variar de persona a persona. Calcitrin Gold es un suplemento alimentar y no reemplaza el diagnóstico ni el tratamiento médico profesional. Consulte siempre con su médico antes de iniciar cualquier suplementación, especialmente si toma medicamentos recetados.
     </div>
 
-  </div><!-- /article-body -->
+  </div>
 
-  <footer class="article-footer">
-    <p class="disclaimer">Este es un publirreportaje patrocinado. Los testimonios reflejan experiencias individuales y los resultados pueden variar de persona a persona. Calcitrin Gold es un suplemento alimentar y no reemplaza el diagnóstico ni el tratamiento médico profesional. Consulte siempre con su médico antes de iniciar cualquier suplementación, especialmente si toma medicamentos recetados. Los resultados descritos no son garantizados para todos los usuarios.</p>
-  </footer>
+  <div class="portal-footer">
+    <div class="footer-logo">Bienestar<span>Hoy</span></div>
+    <div class="footer-sub">Primero su salud · © 2026 · Colombia · Publicidad</div>
+  </div>
 
-</article>
-</main>
-
-<!-- PORTAL FOOTER -->
-<footer class="portal-footer">
-  <div class="portal-footer-logo">Bienestar<span>Hoy</span></div>
-  <div class="portal-footer-sub">Primero su salud · © 2026 · Colombia</div>
-</footer>
+</div>
 
 <script>
-  // ── FECHA DEL ARTÍCULO ──
-  const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-  const now = new Date();
-  document.getElementById('artDate').textContent = now.getDate() + ' de ' + months[now.getMonth()] + ' de ' + now.getFullYear();
+  // FECHA
+  const M = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const D = new Date();
+  const el = document.getElementById('artdate');
+  if (el) el.textContent = D.getDate() + ' de ' + M[D.getMonth()] + ' de ' + D.getFullYear();
 
-  // ── READING PROGRESS ──
-  const progressBar = document.getElementById('readingProgress');
-  const stickyBar = document.getElementById('stickyBar');
+  // READS
+  document.getElementById('reads').textContent = (2914 + Math.floor(Math.random()*60)).toLocaleString('es-CO');
+
+  // PROGRESS
   window.addEventListener('scroll', () => {
-    const pct = Math.min((window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100, 100);
-    progressBar.style.width = pct + '%';
+    const pct = Math.min(window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100, 100);
+    document.getElementById('progress').style.width = pct + '%';
   });
 
-  // ── STICKY BAR ──
-  const oferta = document.getElementById('ofertaFinal');
-  if (oferta) {
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) stickyBar.classList.add('visible');
-        else if (entry.boundingClientRect.top > 0) stickyBar.classList.remove('visible');
+  // STICKY
+  const sticky = document.getElementById('sticky');
+  const oferta = document.getElementById('oferta');
+  if (sticky && oferta) {
+    new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) sticky.classList.add('on');
+        else if (e.boundingClientRect.top > 0) sticky.classList.remove('on');
       });
-    }, { threshold: 0.1 });
-    obs.observe(oferta);
+    }, { threshold: 0.1 }).observe(oferta);
   }
 
-  // ── READER COUNT ──
-  const counts = [9,10,11,12,13,14,15,16,17,18];
-  function randomCount() { return counts[Math.floor(Math.random() * counts.length)]; }
-  function updateReaders() {
-    const n = randomCount();
-    const b = document.getElementById('bylineReaders');
-    const r = document.getElementById('readerCount');
-    if (b) b.textContent = n + ' personas leyendo ahora';
-    if (r) r.textContent = n;
+  // READERS
+  const RC = [9,10,11,12,13,14,15,16,17,18];
+  function updReaders() {
+    const n = RC[Math.floor(Math.random() * RC.length)];
+    ['rcount','breaders'].forEach(id => {
+      const e = document.getElementById(id);
+      if (e) e.textContent = id === 'rcount' ? n : n + ' personas leyendo';
+    });
   }
-  updateReaders();
-  setInterval(updateReaders, 28000);
+  updReaders();
+  setInterval(updReaders, 32000);
 
-  // ── FLOATING NOTIF ──
-  const notif = document.getElementById('readerNotif');
-  if (notif) {
+  // READER NOTIF
+  const rn = document.getElementById('rnotif');
+  if (rn) {
     setTimeout(() => {
-      function showNotif() {
-        updateReaders();
-        notif.classList.add('show');
-        setTimeout(() => notif.classList.remove('show'), 6000);
-      }
-      showNotif();
-      setInterval(showNotif, 50000);
-    }, 55000);
+      function showRN() { updReaders(); rn.classList.add('on'); setTimeout(() => rn.classList.remove('on'), 6000); }
+      showRN();
+      setInterval(showRN, 55000);
+    }, 60000);
   }
 
-  // ── SHARE COUNT (número vivo) ──
-  const base = 2847;
-  document.getElementById('shareCount').textContent = (base + Math.floor(Math.random() * 40)).toLocaleString('es-CO');
-
-  // ── TIMER ──
-  let timerSeconds = 14 * 60 + 59;
-  function updateTimer() {
-    const m = Math.floor(timerSeconds / 60);
-    const s = timerSeconds % 60;
-    const display = document.getElementById('timerDisplay');
-    if (display) display.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
-    if (timerSeconds > 0) timerSeconds--;
-    else timerSeconds = 14 * 60 + 59; // reinicia
+  // TIMER
+  let secs = 14 * 60 + 59;
+  function updTimer() {
+    const m = Math.floor(secs / 60), s = secs % 60;
+    const t = document.getElementById('timer');
+    if (t) t.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    secs = secs > 0 ? secs - 1 : 14 * 60 + 59;
   }
-  updateTimer();
-  setInterval(updateTimer, 1000);
+  updTimer();
+  setInterval(updTimer, 1000);
 </script>
 
 </body>
